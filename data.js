@@ -20,7 +20,7 @@ window.ADELA_EVENT_DATA = {
     venueName: "ASTMMC Grand Celebration Grounds",
     venueAddress: "Adela Serra Ty Memorial Medical Center, Surigao del Sur",
     dressCode: "Rock Glam · Battle of the Rockstars Attire",
-    bannerImage: "./assets/hero-banner.jpg"
+    bannerImage: "./assets/logo.png"
   },
 
   program: [

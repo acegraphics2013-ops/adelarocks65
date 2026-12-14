@@ -49,9 +49,25 @@ body {
   margin: 0;
   font-family: var(--font-sans);
   background:
-    radial-gradient(circle at 18% 0%, rgba(212, 175, 55, 0.12), transparent 40%),
-    radial-gradient(circle at 85% 15%, rgba(245, 208, 97, 0.08), transparent 36%),
+    radial-gradient(circle at 18% 0%, rgba(212, 175, 55, 0.14), transparent 42%),
+    radial-gradient(circle at 85% 15%, rgba(245, 208, 97, 0.10), transparent 38%),
+    radial-gradient(circle at 50% 85%, rgba(212, 175, 55, 0.06), transparent 45%),
+    repeating-linear-gradient(
+      45deg,
+      rgba(255, 255, 255, 0.014) 0px,
+      rgba(255, 255, 255, 0.014) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
+    repeating-linear-gradient(
+      -45deg,
+      rgba(245, 208, 97, 0.012) 0px,
+      rgba(245, 208, 97, 0.012) 1px,
+      transparent 1px,
+      transparent 16px
+    ),
     var(--bg-obsidian);
+  background-attachment: fixed;
   color: var(--text-primary);
   line-height: 1.65;
   overflow-x: hidden;
@@ -233,15 +249,15 @@ a {
   gap: 0.7rem;
 }
 
-.brand-bolt {
-  width: 38px;
-  height: 38px;
-  display: grid;
-  place-items: center;
-  border-radius: 10px;
-  background: linear-gradient(135deg, rgba(245, 208, 97, 0.22), rgba(212, 175, 55, 0.06));
-  border: 1px solid var(--border-strong);
-  font-size: 1.15rem;
+.brand-seal {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #ffffff;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 0 14px rgba(245, 208, 97, 0.25);
 }
 
 .brand-text {
@@ -306,6 +322,17 @@ a {
   overflow: hidden;
 }
 
+.hero-rock-stage {
+  position: absolute;
+  inset: 0;
+  background: url("./assets/rock-stage-bg.svg") center bottom / cover no-repeat;
+  opacity: 0.72;
+  pointer-events: none;
+  z-index: 0;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 72%, transparent 100%);
+}
+
 .spotlight {
   position: absolute;
   top: -120px;
@@ -318,14 +345,26 @@ a {
 
 .spotlight-left {
   left: -12%;
-  background: linear-gradient(130deg, rgba(245, 208, 97, 0.14) 0%, rgba(212, 175, 55, 0.04) 40%, transparent 70%);
+  background: linear-gradient(130deg, rgba(245, 208, 97, 0.18) 0%, rgba(212, 175, 55, 0.05) 42%, transparent 72%);
   transform: skewX(-18deg);
+  animation: beamSweepLeft 9s ease-in-out infinite alternate;
 }
 
 .spotlight-right {
   right: -12%;
-  background: linear-gradient(230deg, rgba(245, 208, 97, 0.12) 0%, rgba(212, 175, 55, 0.03) 40%, transparent 70%);
+  background: linear-gradient(230deg, rgba(245, 208, 97, 0.16) 0%, rgba(212, 175, 55, 0.04) 42%, transparent 72%);
   transform: skewX(18deg);
+  animation: beamSweepRight 11s ease-in-out infinite alternate;
+}
+
+@keyframes beamSweepLeft {
+  from { transform: skewX(-18deg) translateX(0); opacity: 0.85; }
+  to { transform: skewX(-14deg) translateX(2.5%); opacity: 1; }
+}
+
+@keyframes beamSweepRight {
+  from { transform: skewX(18deg) translateX(0); opacity: 0.85; }
+  to { transform: skewX(14deg) translateX(-2.5%); opacity: 1; }
 }
 
 .hero-grid {
@@ -500,19 +539,58 @@ a {
 
 .poster-img {
   width: 100%;
+  padding: 1.75rem 1.35rem;
   border-radius: calc(var(--radius-lg) - 6px);
-  object-fit: cover;
+  background:
+    linear-gradient(132deg, rgba(245, 208, 97, 0.11) 0%, transparent 34%),
+    linear-gradient(228deg, rgba(245, 208, 97, 0.09) 0%, transparent 34%),
+    radial-gradient(circle at 50% 45%, rgba(245, 208, 97, 0.2), rgba(10, 10, 15, 0.96) 72%),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 22px
+    ),
+    #09090e;
+  object-fit: contain;
 }
 
 .poster-caption {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 0.6rem;
   padding: 0.75rem 0.4rem 0.2rem;
   font-size: 0.72rem;
   font-weight: 700;
   letter-spacing: 0.14em;
   color: var(--silver-300);
+}
+
+.eq-strip {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 16px;
+}
+
+.eq-strip span {
+  width: 3px;
+  border-radius: 2px;
+  background: linear-gradient(to top, var(--gold-500), var(--gold-100));
+  animation: eqPulse 1.1s ease-in-out infinite alternate;
+}
+
+.eq-strip span:nth-child(1) { height: 7px; animation-delay: 0s; }
+.eq-strip span:nth-child(2) { height: 14px; animation-delay: 0.2s; }
+.eq-strip span:nth-child(3) { height: 10px; animation-delay: 0.4s; }
+.eq-strip span:nth-child(4) { height: 16px; animation-delay: 0.15s; }
+.eq-strip span:nth-child(5) { height: 8px; animation-delay: 0.35s; }
+
+@keyframes eqPulse {
+  from { transform: scaleY(0.45); opacity: 0.65; }
+  to { transform: scaleY(1); opacity: 1; }
 }
 
 .pass-tag {
@@ -556,17 +634,15 @@ a {
   gap: 1rem;
 }
 
-.crest-ring {
-  width: 54px;
-  height: 54px;
+.crest-seal {
+  width: 60px;
+  height: 60px;
   border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-family: var(--font-display);
-  font-size: 1.7rem;
-  color: #140f03;
-  background: linear-gradient(135deg, #fde68a, #d4af37);
+  object-fit: cover;
   flex-shrink: 0;
+  background: #ffffff;
+  border: 1.5px solid var(--border-strong);
+  box-shadow: 0 8px 22px rgba(0, 0, 0, 0.45);
 }
 
 .crest-org {

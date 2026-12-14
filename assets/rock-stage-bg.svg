@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="beamGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#f5d061" stop-opacity="0.28" />
+      <stop offset="55%" stop-color="#d4af37" stop-opacity="0.08" />
+      <stop offset="100%" stop-color="#07070a" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="beamRight" x1="100%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fde68a" stop-opacity="0.24" />
+      <stop offset="55%" stop-color="#d4af37" stop-opacity="0.06" />
+      <stop offset="100%" stop-color="#07070a" stop-opacity="0" />
+    </linearGradient>
+    <linearGradient id="eqGold" x1="0%" y1="100%" x2="0%" y2="0%">
+      <stop offset="0%" stop-color="#d4af37" stop-opacity="0.04" />
+      <stop offset="100%" stop-color="#f5d061" stop-opacity="0.24" />
+    </linearGradient>
+    <linearGradient id="crowdFade" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#07070a" stop-opacity="0.25" />
+      <stop offset="100%" stop-color="#07070a" stop-opacity="0.95" />
+    </linearGradient>
+  </defs>
+
+  <!-- Sweeping Arena Stage Spotlights -->
+  <polygon points="80,0 240,0 780,720 340,720" fill="url(#beamGold)" />
+  <polygon points="1360,0 1200,0 660,720 1100,720" fill="url(#beamRight)" />
+  <polygon points="620,0 820,0 960,720 480,720" fill="url(#beamGold)" opacity="0.45" />
+
+  <!-- Subtle Guitar Strings (6 horizontal tension lines) -->
+  <g stroke="#f5d061" stroke-opacity="0.12" stroke-width="1">
+    <line x1="0" y1="180" x2="1440" y2="180" />
+    <line x1="0" y1="194" x2="1440" y2="194" />
+    <line x1="0" y1="208" x2="1440" y2="208" />
+    <line x1="0" y1="222" x2="1440" y2="222" />
+    <line x1="0" y1="236" x2="1440" y2="236" />
+    <line x1="0" y1="250" x2="1440" y2="250" />
+  </g>
+
+  <!-- Left Electric Guitar Silhouette Accent -->
+  <g transform="translate(55, 290) rotate(-18)" opacity="0.18" fill="none" stroke="#f5d061" stroke-width="3">
+    <path d="M55,150 C20,165 8,210 25,245 C40,275 78,285 110,270 C138,256 146,225 135,200 C128,184 142,165 158,154 L145,130 C125,142 104,132 95,112 L75,120 C84,136 74,142 55,150 Z" fill="#d4af37" fill-opacity="0.15" />
+    <rect x="132" y="18" width="14" height="125" rx="4" transform="rotate(-12 132 18)" fill="#f5d061" fill-opacity="0.22" />
+    <path d="M126,18 L142,-12 L162,-6 L146,24 Z" fill="#f5d061" fill-opacity="0.25" />
+  </g>
+
+  <!-- Right Electric Guitar Silhouette Accent -->
+  <g transform="translate(1245, 250) rotate(22)" opacity="0.18" fill="none" stroke="#cbd5e1" stroke-width="3">
+    <path d="M55,150 C20,165 8,210 25,245 C40,275 78,285 110,270 C138,256 146,225 135,200 C128,184 142,165 158,154 L145,130 C125,142 104,132 95,112 L75,120 C84,136 74,142 55,150 Z" fill="#cbd5e1" fill-opacity="0.12" />
+    <rect x="132" y="18" width="14" height="125" rx="4" transform="rotate(-12 132 18)" fill="#cbd5e1" fill-opacity="0.2" />
+    <path d="M126,18 L142,-12 L162,-6 L146,24 Z" fill="#cbd5e1" fill-opacity="0.2" />
+  </g>
+
+  <!-- Rock Soundwave / Equalizer Bars along Stage Horizon -->
+  <g fill="url(#eqGold)">
+    <rect x="120" y="540" width="14" height="120" rx="4" />
+    <rect x="148" y="490" width="14" height="170" rx="4" />
+    <rect x="176" y="520" width="14" height="140" rx="4" />
+    <rect x="204" y="450" width="14" height="210" rx="4" />
+    <rect x="232" y="510" width="14" height="150" rx="4" />
+    <rect x="260" y="550" width="14" height="110" rx="4" />
+
+    <rect x="1150" y="550" width="14" height="110" rx="4" />
+    <rect x="1178" y="500" width="14" height="160" rx="4" />
+    <rect x="1206" y="455" width="14" height="205" rx="4" />
+    <rect x="1234" y="515" width="14" height="145" rx="4" />
+    <rect x="1262" y="485" width="14" height="175" rx="4" />
+    <rect x="1290" y="535" width="14" height="125" rx="4" />
+  </g>
+
+  <!-- Lightning Bolt Accents -->
+  <polygon points="430,115 404,168 424,168 412,212 452,152 430,152" fill="#f5d061" fill-opacity="0.16" />
+  <polygon points="1020,130 994,183 1014,183 1002,227 1042,167 1020,167" fill="#f5d061" fill-opacity="0.16" />
+
+  <!-- Subtle Concert Crowd Silhouette at Bottom Edge -->
+  <path
+    d="M0,720 L0,670 Q28,635 55,668 Q82,625 110,664 Q142,630 175,668 Q210,618 242,662 Q278,638 308,672 Q342,625 380,665 Q412,634 448,670 Q488,622 522,665 Q560,640 598,674 Q640,628 678,668 Q715,618 755,666 Q792,635 832,672 Q872,625 912,666 Q948,632 986,670 Q1025,620 1064,664 Q1105,636 1142,672 Q1180,625 1220,666 Q1260,632 1298,670 Q1338,622 1378,666 Q1410,640 1440,668 L1440,720 Z"
+    fill="url(#crowdFade)"
+  />
+</svg>

@@ -1,0 +1,220 @@
+/* ui-enhancements.css
+   Loads AFTER styles.css. Additive polish only: no layout rewrites,
+   no changes to the JS-driven sections. Remove the <link> to revert. */
+
+:root {
+  --ar-gold: #F0B822;
+  --ar-gold-soft: rgba(240, 184, 34, 0.18);
+  --ar-line: rgba(240, 184, 34, 0.14);
+  --ar-silver: #C8C5BE;
+  --ar-ivory: #FAF8F3;
+  --ar-radius: 16px;
+  --ar-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+/* ---------- Accessibility & focus ---------- */
+:focus-visible {
+  outline: 2px solid var(--ar-gold);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+a, button { -webkit-tap-highlight-color: transparent; }
+
+/* ---------- Typography ---------- */
+body {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+.section-title {
+  letter-spacing: -0.01em;
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.section-desc,
+.hero-lead,
+.hero-subtitle {
+  text-wrap: pretty;
+  max-width: 62ch;
+}
+.eyebrow {
+  letter-spacing: 0.18em;
+  font-weight: 700;
+}
+.countdown-value,
+.stat-num,
+.detail-value {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ---------- Cards ---------- */
+.card {
+  border-radius: var(--ar-radius);
+  border: 1px solid var(--ar-line);
+  transition: transform 0.35s var(--ar-ease), border-color 0.35s var(--ar-ease), box-shadow 0.35s var(--ar-ease);
+}
+@media (hover: hover) {
+  .card:hover {
+    transform: translateY(-3px);
+    border-color: rgba(240, 184, 34, 0.38);
+    box-shadow: 0 14px 40px -18px rgba(240, 184, 34, 0.35);
+  }
+}
+
+/* Details: consistent icon badge */
+.detail-icon {
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: var(--ar-gold-soft);
+  font-size: 20px;
+  margin-bottom: 14px;
+}
+.detail-label {
+  letter-spacing: 0.16em;
+  font-size: 0.72rem;
+  color: var(--ar-gold);
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  min-height: 44px;
+  border-radius: 999px;
+  transition: transform 0.25s var(--ar-ease), box-shadow 0.25s var(--ar-ease), background-color 0.25s var(--ar-ease);
+}
+.btn:active { transform: translateY(1px) scale(0.99); }
+@media (hover: hover) {
+  .btn-gold:hover {
+    box-shadow: 0 10px 28px -10px rgba(240, 184, 34, 0.65);
+    transform: translateY(-1px);
+  }
+}
+.btn-sm { min-height: 40px; }
+
+/* ---------- Hero ---------- */
+.hero-title {
+  letter-spacing: -0.02em;
+  line-height: 0.95;
+}
+.poster-frame {
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8), 0 0 0 1px var(--ar-line);
+}
+.poster-img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.countdown-card {
+  border-radius: var(--ar-radius);
+  border: 1px solid var(--ar-line);
+  backdrop-filter: blur(6px);
+}
+.countdown-value {
+  font-weight: 800;
+}
+
+/* ---------- Program timeline & filters ---------- */
+.program-controls {
+  display: flex;
+  gap: 8px;
+  overflow-x: auto;
+  scroll-snap-type: x proximity;
+  padding-bottom: 6px;
+  scrollbar-width: none;
+}
+.program-controls::-webkit-scrollbar { display: none; }
+.program-controls .tab-btn {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+  min-height: 44px;
+  padding-inline: 16px;
+  border-radius: 999px;
+  white-space: nowrap;
+  transition: background-color 0.25s var(--ar-ease), color 0.25s var(--ar-ease), border-color 0.25s var(--ar-ease);
+}
+.program-controls .tab-btn.active {
+  background: var(--ar-gold);
+  color: #0C0C0C;
+  border-color: var(--ar-gold);
+}
+.program-timeline {
+  display: grid;
+  gap: 14px;
+}
+.program-timeline > * {
+  border-radius: var(--ar-radius);
+}
+
+/* ---------- Stats ---------- */
+.stat-num {
+  font-weight: 900;
+  line-height: 1;
+}
+.stat-label {
+  letter-spacing: 0.02em;
+  color: var(--ar-silver);
+}
+
+/* ---------- Sections rhythm ---------- */
+.section {
+  padding-block: clamp(56px, 8vw, 104px);
+}
+.section-header {
+  margin-bottom: clamp(28px, 4vw, 44px);
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  border-top: 1px solid var(--ar-line);
+}
+.footer-links a {
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+  padding-inline: 6px;
+}
+
+/* ---------- Motion preferences ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  #sparkle-canvas { display: none; }
+}
+
+/* ---------- Small screens ---------- */
+@media (max-width: 720px) {
+  .details-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .stats-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+  .countdown-grid {
+    gap: 8px;
+  }
+  .hero-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .hero-actions .btn {
+    justify-content: center;
+  }
+  .letter-signature {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .program-header-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}

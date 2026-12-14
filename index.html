@@ -16,7 +16,7 @@
     property="og:description"
     content="You're invited to Adela Serra Ty Memorial Medical Center's 65th Anniversary &amp; 2026 Year-End Celebration. View the full invitation, program flow, and 65-year history."
   />
-  <meta property="og:image" content="./assets/hero-banner.jpg" />
+  <meta property="og:image" content="./assets/logo.png" />
 
   <!-- Fonts: Concert Poster Display + Refined Editorial Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -27,6 +27,7 @@
   />
 
   <link rel="stylesheet" href="./styles.css" />
+  <link rel="stylesheet" href="./ui-enhancements.css" />
 </head>
 <body>
   <!-- Ambient Gold Sparkle Particle Canvas -->
@@ -36,7 +37,7 @@
   <header class="site-header" id="top">
     <nav class="nav-shell" aria-label="Primary navigation">
       <a href="#top" class="brand">
-        <span class="brand-bolt" aria-hidden="true">⚡</span>
+        <img src="./assets/astmmc-logo.png" alt="ASTMMC Official Seal" class="brand-seal" />
         <span class="brand-text">
           <strong>ADELA ROCKS</strong>
           <small>65 YEARS STRONG</small>
@@ -69,6 +70,7 @@
   <main>
     <!-- HERO SECTION -->
     <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-rock-stage" aria-hidden="true"></div>
       <div class="spotlight spotlight-left" aria-hidden="true"></div>
       <div class="spotlight spotlight-right" aria-hidden="true"></div>
 
@@ -139,13 +141,16 @@
           <div class="poster-frame">
             <div class="poster-glow" aria-hidden="true"></div>
             <img
-              src="./assets/hero-banner.jpg"
-              alt="Adela Serra Ty Memorial Medical Center — Adela Rocks: 65 Years Strong, 65th Anniversary & 2026 Year-End Celebration Official Banner"
+              src="./assets/logo.png"
+              alt="ADELA ROCKS: 65 Years Strong — Official 65th Anniversary & 2026 Year-End Celebration Logo"
               class="poster-img"
               id="hero-banner-img"
             />
             <div class="poster-caption">
-              <span>OFFICIAL 2026 CELEBRATION ARTWORK</span>
+              <div class="eq-strip" aria-hidden="true">
+                <span></span><span></span><span></span><span></span><span></span>
+              </div>
+              <span>ADELA ROCKS · 65 YEARS STRONG</span>
               <span class="pass-tag">65TH ANNIVERSARY</span>
             </div>
           </div>
@@ -167,7 +172,7 @@
         <div class="invite-layout">
           <article class="invite-letter card">
             <div class="letter-crest">
-              <span class="crest-ring">65</span>
+              <img src="./assets/astmmc-logo.png" alt="Adela Serra Ty Memorial Medical Center Official Seal" class="crest-seal" />
               <div>
                 <p class="crest-org">ADELA SERRA TY MEMORIAL MEDICAL CENTER</p>
                 <h3>Dear ASTMMC Family &amp; Honored Guests,</h3>
