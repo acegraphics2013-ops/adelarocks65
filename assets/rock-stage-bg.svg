@@ -18,6 +18,56 @@
       <stop offset="0%" stop-color="#07070a" stop-opacity="0.25" />
       <stop offset="100%" stop-color="#07070a" stop-opacity="0.95" />
     </linearGradient>
+
+    <!-- Aligned Stratocaster-Style Electric Guitar Silhouette -->
+    <g id="electric-guitar">
+      <!-- Body -->
+      <path
+        d="M89,225 C78,200 58,195 54,218 C50,242 66,258 64,274 C60,295 32,310 34,348 C36,386 68,404 100,404 C132,404 164,386 166,348 C168,310 140,295 136,274 C134,258 148,242 144,222 C140,206 122,208 111,225 Z"
+        fill-opacity="0.16"
+        stroke-width="3"
+      />
+      <!-- Neck -->
+      <path d="M92,74 L108,74 L111,225 L89,225 Z" fill-opacity="0.22" stroke-width="2.5" />
+      <!-- Headstock -->
+      <path d="M92,74 L86,26 Q85,10 100,8 Q116,8 118,22 L110,48 L108,74 Z" fill-opacity="0.24" stroke-width="2.5" />
+      <!-- Tuning Pegs -->
+      <g stroke-width="2">
+        <circle cx="81" cy="20" r="2.6" />
+        <circle cx="82" cy="30" r="2.6" />
+        <circle cx="83" cy="40" r="2.6" />
+        <circle cx="84" cy="50" r="2.6" />
+        <circle cx="85" cy="60" r="2.6" />
+        <circle cx="86" cy="69" r="2.6" />
+      </g>
+      <!-- Frets -->
+      <g stroke-width="1.4" stroke-opacity="0.55">
+        <line x1="91.8" y1="92" x2="108.2" y2="92" />
+        <line x1="91.5" y1="112" x2="108.5" y2="112" />
+        <line x1="91.1" y1="132" x2="108.9" y2="132" />
+        <line x1="90.7" y1="152" x2="109.3" y2="152" />
+        <line x1="90.3" y1="172" x2="109.7" y2="172" />
+        <line x1="89.8" y1="192" x2="110.2" y2="192" />
+        <line x1="89.4" y1="210" x2="110.6" y2="210" />
+      </g>
+      <!-- Pickups & Bridge -->
+      <rect x="78" y="256" width="44" height="14" rx="4" fill-opacity="0.28" stroke-width="2" />
+      <rect x="76" y="290" width="48" height="14" rx="4" fill-opacity="0.28" stroke-width="2" />
+      <rect x="74" y="324" width="52" height="16" rx="3" fill-opacity="0.32" stroke-width="2" />
+      <!-- Control Knobs -->
+      <circle cx="132" cy="336" r="4.5" fill-opacity="0.35" stroke-width="1.8" />
+      <circle cx="124" cy="354" r="4.5" fill-opacity="0.35" stroke-width="1.8" />
+      <circle cx="138" cy="364" r="4.5" fill-opacity="0.35" stroke-width="1.8" />
+      <!-- 6 Strings -->
+      <g stroke-width="1" stroke-opacity="0.48">
+        <line x1="94" y1="74" x2="84" y2="324" />
+        <line x1="96.4" y1="74" x2="90.4" y2="324" />
+        <line x1="98.8" y1="74" x2="96.8" y2="324" />
+        <line x1="101.2" y1="74" x2="103.2" y2="324" />
+        <line x1="103.6" y1="74" x2="109.6" y2="324" />
+        <line x1="106" y1="74" x2="116" y2="324" />
+      </g>
+    </g>
   </defs>
 
   <!-- Sweeping Arena Stage Spotlights -->
@@ -26,7 +76,7 @@
   <polygon points="620,0 820,0 960,720 480,720" fill="url(#beamGold)" opacity="0.45" />
 
   <!-- Subtle Guitar Strings (6 horizontal tension lines) -->
-  <g stroke="#f5d061" stroke-opacity="0.12" stroke-width="1">
+  <g stroke="#f5d061" stroke-opacity="0.1" stroke-width="1">
     <line x1="0" y1="180" x2="1440" y2="180" />
     <line x1="0" y1="194" x2="1440" y2="194" />
     <line x1="0" y1="208" x2="1440" y2="208" />
@@ -35,19 +85,21 @@
     <line x1="0" y1="250" x2="1440" y2="250" />
   </g>
 
-  <!-- Left Electric Guitar Silhouette Accent -->
-  <g transform="translate(55, 290) rotate(-18)" opacity="0.18" fill="none" stroke="#f5d061" stroke-width="3">
-    <path d="M55,150 C20,165 8,210 25,245 C40,275 78,285 110,270 C138,256 146,225 135,200 C128,184 142,165 158,154 L145,130 C125,142 104,132 95,112 L75,120 C84,136 74,142 55,150 Z" fill="#d4af37" fill-opacity="0.15" />
-    <rect x="132" y="18" width="14" height="125" rx="4" transform="rotate(-12 132 18)" fill="#f5d061" fill-opacity="0.22" />
-    <path d="M126,18 L142,-12 L162,-6 L146,24 Z" fill="#f5d061" fill-opacity="0.25" />
-  </g>
-
-  <!-- Right Electric Guitar Silhouette Accent -->
-  <g transform="translate(1245, 250) rotate(22)" opacity="0.18" fill="none" stroke="#cbd5e1" stroke-width="3">
-    <path d="M55,150 C20,165 8,210 25,245 C40,275 78,285 110,270 C138,256 146,225 135,200 C128,184 142,165 158,154 L145,130 C125,142 104,132 95,112 L75,120 C84,136 74,142 55,150 Z" fill="#cbd5e1" fill-opacity="0.12" />
-    <rect x="132" y="18" width="14" height="125" rx="4" transform="rotate(-12 132 18)" fill="#cbd5e1" fill-opacity="0.2" />
-    <path d="M126,18 L142,-12 L162,-6 L146,24 Z" fill="#cbd5e1" fill-opacity="0.2" />
-  </g>
+  <!-- Left & Right Stage Electric Guitars -->
+  <use
+    href="#electric-guitar"
+    transform="translate(22, 145) rotate(-16 100 210) scale(1.05)"
+    fill="#d4af37"
+    stroke="#f5d061"
+    opacity="0.22"
+  />
+  <use
+    href="#electric-guitar"
+    transform="translate(1418, 135) scale(-1.05, 1.05) rotate(-16 100 210)"
+    fill="#94a3b8"
+    stroke="#cbd5e1"
+    opacity="0.2"
+  />
 
   <!-- Rock Soundwave / Equalizer Bars along Stage Horizon -->
   <g fill="url(#eqGold)">
