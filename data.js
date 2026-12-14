@@ -11,8 +11,8 @@ window.ADELA_EVENT_DATA = {
     tagline: "65 Years Strong",
     subtitle: "65th Anniversary Celebration & 2026 Year-End Party",
     // ISO string in local timezone (+08:00) for the live countdown timer
-    targetDateISO: "2026-12-22T18:00:00+08:00",
-    displayDate: "2026 Year-End Celebration",
+    targetDateISO: "2026-12-17T18:00:00+08:00",
+    displayDate: "December 17, 2026 | Thursday",
     gatesOpen: "6:00 PM",
     showTime: "6:00 PM – 9:30 PM onwards",
     daytimeReviewTime: "8:00 AM – 3:00 PM",

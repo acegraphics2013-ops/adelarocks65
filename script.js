@@ -16,7 +16,7 @@
     setText("hero-org", ev.organization);
     setText("hero-tagline", ev.tagline.toUpperCase());
     setText("hero-subtitle", ev.subtitle);
-    setText("hero-date-meta", `Part I Review: ${ev.daytimeReviewTime} · Part II Gala: ${ev.showTime}`);
+    setText("hero-date-meta", `${ev.displayDate} · Part I: ${ev.daytimeReviewTime} · Part II: ${ev.showTime}`);
     setText("info-date", ev.displayDate);
     setText("info-time", `Part I Review: ${ev.daytimeReviewTime} · Part II Gala: ${ev.showTime}`);
     setText("info-venue", ev.venueName);
@@ -354,13 +354,14 @@
       height = canvas.height = window.innerHeight;
     });
 
-    const particles = Array.from({ length: 42 }, () => ({
+    const particles = Array.from({ length: 54 }, (_, idx) => ({
       x: Math.random() * width,
       y: Math.random() * height,
-      r: Math.random() * 2 + 0.6,
-      vx: (Math.random() - 0.5) * 0.35,
-      vy: -(Math.random() * 0.45 + 0.15),
-      alpha: Math.random() * 0.65 + 0.2
+      r: Math.random() * 2.2 + 0.6,
+      vx: (Math.random() - 0.5) * 0.42,
+      vy: -(Math.random() * 0.58 + 0.18),
+      alpha: Math.random() * 0.65 + 0.2,
+      isSilver: idx % 4 === 0
     }));
 
     function draw() {
@@ -377,7 +378,9 @@
 
         ctx.beginPath();
         ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(245, 208, 97, ${p.alpha})`;
+        ctx.fillStyle = p.isSilver
+          ? `rgba(226, 232, 240, ${p.alpha * 0.75})`
+          : `rgba(245, 208, 97, ${p.alpha})`;
         ctx.fill();
       });
       requestAnimationFrame(draw);
