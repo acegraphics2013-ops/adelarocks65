@@ -1,0 +1,379 @@
+/**
+ * ADELA ROCKS: 65 YEARS STRONG
+ * Latest Official Program Flow & Event Configuration
+ */
+
+window.ADELA_EVENT_DATA = {
+  event: {
+    organization: "Adela Serra Ty Memorial Medical Center",
+    shortOrg: "ASTMMC",
+    title: "ADELA ROCKS",
+    tagline: "65 Years Strong",
+    subtitle: "65th Anniversary Celebration & 2026 Year-End Party",
+    // ISO string in local timezone (+08:00) for the live countdown timer
+    targetDateISO: "2026-12-22T18:00:00+08:00",
+    displayDate: "2026 Year-End Celebration",
+    gatesOpen: "6:00 PM",
+    showTime: "6:00 PM – 9:30 PM onwards",
+    daytimeReviewTime: "8:00 AM – 3:00 PM",
+    hosts: "Francis Jade & Frederic Pradas",
+    venueName: "ASTMMC Grand Celebration Grounds",
+    venueAddress: "Adela Serra Ty Memorial Medical Center, Surigao del Sur",
+    dressCode: "Rock Glam · Battle of the Rockstars Attire",
+    bannerImage: "./assets/hero-banner.jpg"
+  },
+
+  program: [
+    {
+      id: "part-1",
+      actNumber: "PART I",
+      time: "8:00 AM – 3:00 PM",
+      duration: "7 hrs",
+      part: "part1",
+      partLabel: "Part I — Performance Review",
+      title: "Performance Review",
+      performers: "Program Flow & OSM",
+      stage: "Daytime Session",
+      description:
+        "Institutional performance review and year-end assessment led by Program Flow & Office for Strategy Management (OSM)."
+    },
+    {
+      id: "act1-1",
+      actNumber: "ACT I · 01",
+      time: "6:00–6:02 PM",
+      duration: "2 mins",
+      part: "act1",
+      partLabel: "Act I — Opening Act (Part II)",
+      title: "Opening Prayer",
+      performers: "",
+      stage: "Main Stage",
+      description:
+        "Opening invocation marking the start of the 65th Anniversary & 2026 Year-End Celebration."
+    },
+    {
+      id: "act1-2",
+      actNumber: "ACT I · 02",
+      time: "6:02–6:22 PM",
+      duration: "20 mins",
+      part: "act1",
+      partLabel: "Act I — Opening Act",
+      title: "Grand Parade of Rockstars",
+      performers: "Participating Units",
+      stage: "Main Stage",
+      description:
+        "Participating ASTMMC units enter in full rockstar style."
+    },
+    {
+      id: "act1-3",
+      actNumber: "ACT I · 03",
+      time: "6:22–6:24 PM",
+      duration: "2 mins",
+      part: "act1",
+      partLabel: "Act I — Opening Act",
+      title: "ADELA ROCKS Opening Billboard",
+      performers: "",
+      stage: "Main Screen",
+      description:
+        "Official audiovisual opening billboard launching ADELA ROCKS: 65 Years Strong."
+    },
+    {
+      id: "act1-4",
+      actNumber: "ACT I · 04",
+      time: "6:24–6:32 PM",
+      duration: "8 mins",
+      part: "act1",
+      partLabel: "Act I — Opening Act",
+      title: "Grand Opening Performance",
+      performers: "ASTMMC Dance Troupe c/o Mitch and Marlon",
+      stage: "Main Stage",
+      description:
+        "High-energy opening production number by the ASTMMC Dance Troupe."
+    },
+    {
+      id: "act1-5",
+      actNumber: "ACT I · 05",
+      time: "6:32–6:35 PM",
+      duration: "3 mins",
+      part: "act1",
+      partLabel: "Act I — Opening Act",
+      title: "Welcome Remarks",
+      performers: "Dr. Joy Rey Pama",
+      stage: "Main Stage",
+      description:
+        "Opening welcome to the ASTMMC community and honored guests."
+    },
+    {
+      id: "act1-6",
+      actNumber: "ACT I · 06",
+      time: "6:35–6:42 PM",
+      duration: "7 mins",
+      part: "act1",
+      partLabel: "Act I — Opening Act",
+      title: "Anniversary and Year-End Message",
+      performers: "Dr. Janice V. Pagaran-Alcordo",
+      stage: "Main Stage",
+      description:
+        "65th Anniversary & 2026 Year-End message celebrating six and a half decades of service."
+    },
+    {
+      id: "act2-1",
+      actNumber: "ACT II · 01",
+      time: "6:42–6:49 PM",
+      duration: "7 mins",
+      part: "act2",
+      partLabel: "Act II — 65 Years of Legacy",
+      title: "The Adela Story: 65th Anniversary Tribute Video",
+      performers: "",
+      stage: "Main Screen",
+      description:
+        "Commemorative tribute film honoring 65 years of healing, resilience, and dedication at ASTMMC."
+    },
+    {
+      id: "act2-2",
+      actNumber: "ACT II · 02",
+      time: "6:49–7:04 PM",
+      duration: "15 mins",
+      part: "act2",
+      partLabel: "Act II — 65 Years of Legacy",
+      title: "2026 Greatest Hits: Institutional Milestones",
+      performers: "Dr. Voltaire S. Egnora & OSM",
+      stage: "Main Stage",
+      description:
+        "Presenting ASTMMC's landmark institutional milestones and achievements for 2026."
+    },
+    {
+      id: "act2-3",
+      actNumber: "ACT II · 03",
+      time: "7:04–7:12 PM",
+      duration: "8 mins",
+      part: "act2",
+      partLabel: "Act II — 65 Years of Legacy",
+      title: "Ceremonial Anniversary Cake Cutting",
+      performers: "Representatives Across Organizational Levels and Generations of Service",
+      stage: "Main Stage",
+      description:
+        "Uniting representatives across every organizational level and generation of service at ASTMMC:",
+      setlist: [
+        "MCC",
+        "Division Chiefs (Medical, Finance, Allied, Nursing, HOPSS)",
+        "Middle Management",
+        "First-Line Management / Supervisory Level",
+        "Rank-and-File",
+        "Job-Order / Contract of Service",
+        "Newly Hired",
+        "Retired Employee"
+      ],
+      setlistOrdered: false
+    },
+    {
+      id: "act2-4",
+      actNumber: "ACT II · 04",
+      time: "7:12–7:17 PM",
+      duration: "5 mins",
+      part: "act2",
+      partLabel: "Act II — 65 Years of Legacy",
+      title: "Anniversary Toast",
+      performers: "Mr. Nell Karl Roz & Ma'am Alma Trinidad",
+      stage: "Main Stage",
+      description:
+        "Ceremonial toast celebrating 65 years strong and welcoming the year ahead."
+    },
+    {
+      id: "act3-1",
+      actNumber: "ACT III · 01",
+      time: "7:17–7:20 PM",
+      duration: "3 mins",
+      part: "act3",
+      partLabel: "Act III — The Main Stage",
+      title: "Prayer Before Meals",
+      performers: "Mr. Rupert Guadalupe Perez",
+      stage: "Main Stage",
+      description:
+        "Thanksgiving prayer prior to the anniversary banquet and evening showcase."
+    },
+    {
+      id: "act3-2",
+      actNumber: "ACT III · 02",
+      time: "7:20–8:00 PM",
+      duration: "40 mins",
+      part: "act3",
+      partLabel: "Act III — The Main Stage",
+      title: "Live Musical Entertainment",
+      performers: "Guest Band",
+      stage: "Concert Stage",
+      description:
+        "Live band dinner sets warming up the main stage."
+    },
+    {
+      id: "act3-3",
+      actNumber: "ACT III · 03",
+      time: "8:00–9:00 PM",
+      duration: "60 mins",
+      part: "act3",
+      partLabel: "Act III — The Main Stage",
+      title: "Battle of the Rockstars (Best Dress Contest)",
+      performers: "Participating Units · Host: Rolie Espada",
+      stage: "Concert Stage",
+      description:
+        "One full hour of fierce rockstar fashion and stage presence as participating units vie for Best Dress."
+    },
+    {
+      id: "act3-4",
+      actNumber: "ACT III · 04",
+      time: "9:00–9:15 PM",
+      duration: "15 mins",
+      part: "act3",
+      partLabel: "Act III — The Main Stage",
+      title: "The Christmas Sessions: A Special Vocal Showcase",
+      performers: "Featured ASTMMC Artists",
+      stage: "Concert Stage",
+      description:
+        "Featured ASTMMC vocalists perform a five-song holiday showcase live on stage:",
+      setlist: [
+        "Underneath The Tree",
+        "Kumukutitap",
+        "Sana Ngayong Pasko",
+        "O Holy Night",
+        "All I Want for Christmas Is You"
+      ],
+      setlistOrdered: true
+    },
+    {
+      id: "act3-5",
+      actNumber: "ACT III · 05",
+      time: "9:15–9:25 PM",
+      duration: "10 mins",
+      part: "act3",
+      partLabel: "Act III — The Main Stage",
+      title: "Awarding of Winners",
+      performers: "",
+      stage: "Concert Stage",
+      description:
+        "Official announcement and awarding of Battle of the Rockstars winners."
+    },
+    {
+      id: "act4-1",
+      actNumber: "ACT IV · 01",
+      time: "9:25–9:30 PM",
+      duration: "5 mins",
+      part: "act4",
+      partLabel: "Act IV — The Encore",
+      title: "Closing Message",
+      performers: "Atty. Melanie Junes L. Grumo",
+      stage: "Main Stage",
+      description:
+        "Closing remarks honoring everyone behind ASTMMC's 65th anniversary celebration."
+    },
+    {
+      id: "act4-2",
+      actNumber: "ACT IV · 02",
+      time: "9:30 PM onwards",
+      duration: "Encore Set",
+      part: "act4",
+      partLabel: "Act IV — The Encore",
+      title: "Live Band and Fellowship",
+      performers: "Guest Band",
+      stage: "Concert Stage",
+      description:
+        "Full-band encore sets, celebration, and fellowship into the night. Program Hosts: Francis Jade & Frederic Pradas."
+    }
+  ],
+
+  history: [
+    {
+      era: "1961 – 1997",
+      title: "Old ASTMMC Building",
+      paragraphs: [
+        "The Adela Serra Ty Memorial Medical Center started as an emergency hospital on April 6, 1961 with a 25-bed capacity. This was established when Surigao del Sur was divided into two provinces: Surigao del Norte and Surigao del Sur. In 1967, the hospital’s accommodations increased to 50 beds and became Surigao del Sur Provincial Hospital. It moved up to a 75-bed capacity in 1970 with the construction of the left wing of the building, and new items were created and filled up. In 1992, Adela Serra Ty Memorial Hospital had a 100-bed capacity.",
+        "The advent and implementation of the Local Government Code of 1992 or RA 7160 caused the devolution of the Surigao del Sur Provincial Hospital to the Provincial government of Surigao del Sur. Similarly, the Rural Health Units were devolved to the municipal governments.",
+        "Meanwhile in 1997, the present name Adela Serra Ty Memorial Medical Center was obtained under Republic Act No. 8343, which came from the name Doña Adela Serra Ty, a former governor of Surigao del Sur."
+      ]
+    },
+    {
+      era: "2019 – 2026",
+      title: "New ASTMMC Building",
+      paragraphs: [
+        "On March 29, 2019, President Rodrigo Roa Duterte approved Republic Act No. 11250, increasing the hospital’s authorized bed capacity from 100 to 500 beds. This milestone signified the institution’s transformation into a modern healthcare facility serving the people of Surigao del Sur and neighboring provinces.",
+        "Over the years, it has undergone numerous expansions and renovations, embracing advancements in medical technology and healthcare practices. From its modest beginnings, the hospital has transformed into a state-of-the-art facility.",
+        "This medical center has achieved several milestones that have solidified its reputation in healthcare and paved its way to becoming \"A Smart, Resilient, APEX Hospital\" in the region. As we continue to evolve and embrace the future of healthcare, our commitment to providing exceptional care remains steadfast."
+      ]
+    }
+  ],
+
+  milestones: [
+    {
+      era: "APRIL 6, 1961",
+      title: "25-Bed Emergency Hospital",
+      summary:
+        "Started as a 25-bed emergency hospital upon the division of Surigao del Norte and Surigao del Sur, growing to 50 beds in 1967 and 75 beds in 1970."
+    },
+    {
+      era: "1992 – 1997",
+      title: "100 Beds · RA 7160 & RA 8343",
+      summary:
+        "Reached 100-bed capacity in 1992, devolved under RA 7160, and earned its present name under RA 8343 in 1997 after Doña Adela Serra Ty."
+    },
+    {
+      era: "MARCH 29, 2019",
+      title: "RA 11250 · 500-Bed Capacity",
+      summary:
+        "President Rodrigo Roa Duterte approved Republic Act No. 11250, expanding authorized capacity from 100 to 500 beds."
+    },
+    {
+      era: "2026 · 65 YEARS",
+      title: "A Smart, Resilient, APEX Hospital",
+      summary:
+        "Transformed through modern expansions and medical technology into a state-of-the-art regional APEX Hospital."
+    }
+  ],
+
+  highlights: [
+    {
+      badge: "ACT I · 6:02 PM",
+      title: "Grand Parade & Opening Number",
+      description:
+        "Participating units kick off the evening with the Grand Parade of Rockstars and ASTMMC Dance Troupe c/o Mitch and Marlon."
+    },
+    {
+      badge: "ACT II · 7:04 PM",
+      title: "All-Generation Cake Cutting",
+      description:
+        "Representatives from MCC, Division Chiefs, Management, Rank-and-File, Job-Order/COS, Newly Hired & Retired staff cut the 65th cake."
+    },
+    {
+      badge: "ACT III · 8:00 PM",
+      title: "Battle of the Rockstars",
+      description:
+        "Best Dress Contest hosted by Rolie Espada, with winners crowned at 9:15 PM alongside evening hosts Francis Jade & Frederic Pradas."
+    },
+    {
+      badge: "ACT III · 9:00 PM",
+      title: "The Christmas Sessions",
+      description:
+        "Featured ASTMMC Artists perform Underneath The Tree, Kumukutitap, Sana Ngayong Pasko, O Holy Night & All I Want for Christmas Is You."
+    }
+  ],
+
+  faqs: [
+    {
+      question: "What are the exact times for Part I and Part II?",
+      answer:
+        "Part I (Performance Review with Program Flow & OSM) runs 8:00 AM – 3:00 PM. Part II (65th Anniversary & 2026 Year-End Celebration) starts promptly at 6:00 PM with the Opening Prayer and runs through 9:30 PM onwards for Live Band and Fellowship."
+    },
+    {
+      question: "Who are the hosts for the celebration?",
+      answer:
+        "The evening program is hosted by Francis Jade & Frederic Pradas, with Rolie Espada hosting the Battle of the Rockstars (Best Dress Contest) from 8:00–9:00 PM."
+    },
+    {
+      question: "Who participates in the Ceremonial Anniversary Cake Cutting?",
+      answer:
+        "At 7:04–7:12 PM, representatives across all organizational levels and generations of service take part: MCC, Division Chiefs (Medical, Finance, Allied, Nursing, HOPSS), Middle Management, First-Line Management / Supervisory Level, Rank-and-File, Job-Order / Contract of Service, Newly Hired, and Retired Employees."
+    },
+    {
+      question: "What is the attire theme for the evening?",
+      answer:
+        "Rock Glam in Obsidian Black, Spotlight Gold, and Brushed Chrome—come ready for the Grand Parade of Rockstars at 6:02 PM and the Battle of the Rockstars (Best Dress Contest) from 8:00–9:00 PM."
+    }
+  ]
+};
