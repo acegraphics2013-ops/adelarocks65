@@ -22,7 +22,7 @@ window.ADELA_EVENT_DATA = {
     gatesOpen: "6:00 PM",
     showTime: "6:00 PM onwards",
     daytimeReviewTime: "8:00 AM – 3:00 PM",
-    hosts: "Francis Jade & Frederic Pradas",
+    hosts: "Francis Jade S. Medija & Frederick A. Pradas",
     venueName: "VTP Multipurpose Hall & Evacuation Center (Social Hall)",
     venueShort: "VTP Multipurpose Hall",
     venueAddress: "Capitol Hills, Telaje, Tandag City, Surigao del Sur",
@@ -350,7 +350,7 @@ window.ADELA_EVENT_DATA = {
       performers: "Guest Band",
       stage: "Concert Stage",
       description:
-        "Full-band encore sets, celebration, and fellowship into the night. Program Hosts: Francis Jade & Frederic Pradas."
+        "Full-band encore sets, celebration, and fellowship into the night. Program Hosts: Francis Jade S. Medija & Frederick A. Pradas."
     }
   ],
 
@@ -419,7 +419,7 @@ window.ADELA_EVENT_DATA = {
       badge: "ACT III · 8:00 PM",
       title: "Battle of the Rockstars",
       description:
-        "Best Dress Contest hosted by Rolie Espada, with winners crowned at 9:15 PM alongside evening hosts Francis Jade & Frederic Pradas."
+        "Best Dress Contest hosted by Rolie Espada, with winners crowned at 9:15 PM alongside evening hosts Francis Jade S. Medija & Frederick A. Pradas."
     },
     {
       badge: "ACT III · 9:00 PM",
@@ -443,7 +443,7 @@ window.ADELA_EVENT_DATA = {
     {
       question: "Who are the hosts for the celebration?",
       answer:
-        "The evening program is hosted by Francis Jade & Frederic Pradas, with Rolie Espada hosting the Battle of the Rockstars (Best Dress Contest) from 8:00–9:00 PM."
+        "The evening program is hosted by Francis Jade S. Medija & Frederick A. Pradas, with Rolie Espada hosting the Battle of the Rockstars (Best Dress Contest) from 8:00–9:00 PM."
     },
     {
       question: "Who participates in the Ceremonial Anniversary Cake Cutting?",
