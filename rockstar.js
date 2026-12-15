@@ -33,6 +33,7 @@
   const scrim = document.getElementById("nav-scrim");
 
   const navIsOpen = () => body.classList.contains("nav-open");
+  let navFocusTimer = null;
 
   function setNav(open, options) {
     const settings = options || {};
@@ -48,11 +49,15 @@
     if (open && settings.focusFirst && menu) {
       const firstLink = menu.querySelector("a");
       if (firstLink) {
-        window.requestAnimationFrame(() => {
-          window.requestAnimationFrame(() => {
-            if (navIsOpen()) firstLink.focus({ preventScroll: true });
-          });
-        });
+        window.clearTimeout(navFocusTimer);
+        navFocusTimer = window.setTimeout(
+          () => {
+            if (navIsOpen() && document.activeElement === toggle) {
+              firstLink.focus({ preventScroll: true });
+            }
+          },
+          reducedMotion.matches ? 20 : 270
+        );
       }
     }
 

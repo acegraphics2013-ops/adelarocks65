@@ -1,3 +1,9 @@
-ADELA ROCKS — Update package
-Copy index.html, rockstar.css, rockstar.js and assets/rockstar-attire.png into your existing project, preserving its assets directory. Keep styles.css, ui-enhancements.css, data.js and script.js from the original project. Back up existing index.html first.
-Only the original HTML was supplied; original CSS, scripts and data were not available for integration testing. This package is an overlay, not a standalone replacement for those missing files. Inspect data.js for outdated venue, dress code, history or FAQ content and script.js for duplicate countdown/calendar logic; reconcile at source before publishing. The supplemental script corrects visible event details and supplies the evening countdown and calendar file. Verify daytime venue separately. Test program filtering, print, mobile menu and all dynamic content after merging.
+ADELA ROCKS · 65 Years Strong
+=============================
+
+This project is now a standalone, zero-build static invitation and program site.
+It is no longer an overlay package: index.html, styles.css, ui-enhancements.css,
+rockstar.css, data.js, script.js, and rockstar.js are the current integrated files.
+
+See README.md for features, customization, and deployment instructions.
+Edit data.js to update event details, the program, milestones, highlights, and FAQs.
