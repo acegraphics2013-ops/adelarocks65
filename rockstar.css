@@ -1,0 +1,209 @@
+/* rockstar.css
+   Signature concert layer: stage lighting, poster treatment, and marquee ticker.
+   Loaded after styles.css; decoration only, no layout rewrites. */
+
+/* ---------- Hero stage atmosphere ---------- */
+
+.hero-rock-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, rgba(7, 7, 11, 0.35) 0%, rgba(7, 7, 11, 0.05) 45%, rgba(7, 7, 11, 0.9) 100%),
+    url("./assets/rock-stage-bg.svg") center bottom / cover no-repeat;
+  opacity: 0.7;
+  -webkit-mask-image: linear-gradient(to bottom, #000000 68%, transparent 100%);
+  mask-image: linear-gradient(to bottom, #000000 68%, transparent 100%);
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 55% at 76% 36%, rgba(242, 193, 78, 0.16), transparent 66%),
+    radial-gradient(ellipse 45% 40% at 18% 18%, rgba(242, 193, 78, 0.08), transparent 70%);
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  height: 30%;
+  pointer-events: none;
+  background: radial-gradient(ellipse at 50% 110%, rgba(242, 193, 78, 0.12), transparent 68%);
+}
+
+.spotlight {
+  position: absolute;
+  top: -18%;
+  z-index: 0;
+  width: 46%;
+  height: 125%;
+  pointer-events: none;
+  opacity: 0.34;
+  filter: blur(10px);
+  background: linear-gradient(180deg, rgba(255, 233, 168, 0.5) 0%, rgba(242, 193, 78, 0.1) 52%, transparent 82%);
+  clip-path: polygon(46% 0, 54% 0, 100% 100%, 0 100%);
+  transform-origin: 50% 0;
+  animation: beamBreathe 10s ease-in-out infinite alternate;
+}
+
+.spotlight-left {
+  left: -8%;
+  transform: rotate(-16deg);
+}
+
+.spotlight-right {
+  right: -8%;
+  transform: rotate(16deg);
+  animation-delay: -5s;
+}
+
+@keyframes beamBreathe {
+  from { opacity: 0.16; }
+  to { opacity: 0.4; }
+}
+
+/* ---------- Hero title shine ---------- */
+
+.hero-title .gold-text {
+  filter: drop-shadow(0 0 26px rgba(242, 193, 78, 0.22));
+}
+
+.hero-title .silver-text {
+  filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.08));
+}
+
+/* ---------- Poster treatment ---------- */
+
+.poster-sticker {
+  position: absolute;
+  top: -12px;
+  right: -10px;
+  z-index: 3;
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  background: linear-gradient(135deg, #ffe9a8, #f2c14e 55%, #c8922a);
+  color: #171104;
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  box-shadow: 0 12px 28px -10px rgba(0, 0, 0, 0.85);
+  transform: rotate(7deg);
+}
+
+@media (min-width: 1081px) and (prefers-reduced-motion: no-preference) {
+  .poster-frame {
+    transform: rotate(1.4deg);
+    transition: transform 0.6s var(--ease);
+  }
+
+  .hero-poster-wrap:hover .poster-frame {
+    transform: rotate(0deg) translateY(-4px);
+  }
+}
+
+/* ---------- Marquee ticker ---------- */
+
+.marquee {
+  position: relative;
+  z-index: 2;
+  overflow: hidden;
+  padding-block: 0.68rem;
+  border-block: 1px solid var(--line);
+  background:
+    linear-gradient(90deg, rgba(242, 193, 78, 0.06), rgba(242, 193, 78, 0.015) 50%, rgba(242, 193, 78, 0.06)),
+    #08080d;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marqueeScroll 34s linear infinite;
+  will-change: transform;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  gap: 1.4rem;
+  padding-right: 1.4rem;
+}
+
+.marquee-group span {
+  font-family: var(--font-display);
+  font-size: 1rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--silver-300);
+}
+
+.marquee-group .star {
+  color: var(--gold-300);
+  font-size: 0.8rem;
+  letter-spacing: 0;
+}
+
+@keyframes marqueeScroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------- Small screens ---------- */
+
+@media (max-width: 720px) {
+  .poster-sticker {
+    top: -10px;
+    right: -6px;
+    font-size: 0.8rem;
+  }
+
+  .marquee-group span {
+    font-size: 0.9rem;
+  }
+
+  .marquee-group {
+    gap: 1rem;
+    padding-right: 1rem;
+  }
+}
+
+/* ---------- Motion preferences ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight {
+    animation: none;
+    opacity: 0.26;
+  }
+
+  .marquee-track {
+    animation: none;
+    transform: none;
+  }
+
+  .marquee {
+    overflow-x: auto;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .poster-frame {
+    transform: none !important;
+  }
+}

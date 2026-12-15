@@ -1,6 +1,7 @@
 /**
  * ADELA ROCKS: 65 YEARS STRONG
- * Latest Official Program Flow & Event Configuration
+ * Official program flow, event configuration, and page content.
+ * Single source of truth for every section rendered by script.js.
  */
 
 window.ADELA_EVENT_DATA = {
@@ -10,17 +11,55 @@ window.ADELA_EVENT_DATA = {
     title: "ADELA ROCKS",
     tagline: "65 Years Strong",
     subtitle: "65th Anniversary Celebration & 2026 Year-End Party",
-    // ISO string in local timezone (+08:00) for the live countdown timer
+    // ISO strings in Philippine time (+08:00) power the countdown and calendar.
     targetDateISO: "2026-12-17T18:00:00+08:00",
+    endDateISO: "2026-12-17T21:30:00+08:00",
+    encoreEndISO: "2026-12-17T23:00:00+08:00",
+    partOneStartISO: "2026-12-17T08:00:00+08:00",
+    partOneEndISO: "2026-12-17T15:00:00+08:00",
     displayDate: "December 17, 2026 | Thursday",
+    shortDate: "Thu · Dec 17, 2026",
     gatesOpen: "6:00 PM",
-    showTime: "6:00 PM – 9:30 PM onwards",
+    showTime: "6:00 PM onwards",
     daytimeReviewTime: "8:00 AM – 3:00 PM",
     hosts: "Francis Jade & Frederic Pradas",
-    venueName: "ASTMMC Grand Celebration Grounds",
-    venueAddress: "Adela Serra Ty Memorial Medical Center, Surigao del Sur",
-    dressCode: "Rock Glam · Battle of the Rockstars Attire",
-    bannerImage: "./assets/logo.png"
+    venueName: "VTP Multipurpose Hall & Evacuation Center (Social Hall)",
+    venueShort: "VTP Multipurpose Hall",
+    venueAddress: "Capitol Hills, Telaje, Tandag City, Surigao del Sur",
+    dressCode: "Rockstar Attire",
+    dressNote: "Classic rock, rock chic, metal, glam, punk or alternative rock.",
+    hashtag: "#AdelaRocks65",
+    bannerImage: "./assets/official-poster.jpg",
+    calendarFileName: "adela-rocks-65.ics"
+  },
+
+  // Grouping metadata used by the program timeline.
+  parts: {
+    part1: {
+      label: "Part I",
+      title: "Performance Review",
+      meta: "8:00 AM – 3:00 PM · Daytime session"
+    },
+    act1: {
+      label: "Part II · Act I",
+      title: "Opening Act",
+      meta: "6:00 PM – 6:42 PM"
+    },
+    act2: {
+      label: "Part II · Act II",
+      title: "65 Years of Legacy",
+      meta: "6:42 PM – 7:17 PM"
+    },
+    act3: {
+      label: "Part II · Act III",
+      title: "The Main Stage",
+      meta: "7:17 PM – 9:25 PM"
+    },
+    act4: {
+      label: "Part II · Act IV",
+      title: "The Encore",
+      meta: "9:25 PM onwards"
+    }
   },
 
   program: [
@@ -29,6 +68,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "PART I",
       time: "8:00 AM – 3:00 PM",
       duration: "7 hrs",
+      start: "08:00",
+      end: "15:00",
       part: "part1",
       partLabel: "Part I — Performance Review",
       title: "Performance Review",
@@ -42,8 +83,10 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT I · 01",
       time: "6:00–6:02 PM",
       duration: "2 mins",
+      start: "18:00",
+      end: "18:02",
       part: "act1",
-      partLabel: "Act I — Opening Act (Part II)",
+      partLabel: "Act I — Opening Act",
       title: "Opening Prayer",
       performers: "",
       stage: "Main Stage",
@@ -55,6 +98,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT I · 02",
       time: "6:02–6:22 PM",
       duration: "20 mins",
+      start: "18:02",
+      end: "18:22",
       part: "act1",
       partLabel: "Act I — Opening Act",
       title: "Grand Parade of Rockstars",
@@ -68,6 +113,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT I · 03",
       time: "6:22–6:24 PM",
       duration: "2 mins",
+      start: "18:22",
+      end: "18:24",
       part: "act1",
       partLabel: "Act I — Opening Act",
       title: "ADELA ROCKS Opening Billboard",
@@ -81,6 +128,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT I · 04",
       time: "6:24–6:32 PM",
       duration: "8 mins",
+      start: "18:24",
+      end: "18:32",
       part: "act1",
       partLabel: "Act I — Opening Act",
       title: "Grand Opening Performance",
@@ -94,6 +143,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT I · 05",
       time: "6:32–6:35 PM",
       duration: "3 mins",
+      start: "18:32",
+      end: "18:35",
       part: "act1",
       partLabel: "Act I — Opening Act",
       title: "Welcome Remarks",
@@ -107,6 +158,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT I · 06",
       time: "6:35–6:42 PM",
       duration: "7 mins",
+      start: "18:35",
+      end: "18:42",
       part: "act1",
       partLabel: "Act I — Opening Act",
       title: "Anniversary and Year-End Message",
@@ -120,6 +173,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT II · 01",
       time: "6:42–6:49 PM",
       duration: "7 mins",
+      start: "18:42",
+      end: "18:49",
       part: "act2",
       partLabel: "Act II — 65 Years of Legacy",
       title: "The Adela Story: 65th Anniversary Tribute Video",
@@ -133,6 +188,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT II · 02",
       time: "6:49–7:04 PM",
       duration: "15 mins",
+      start: "18:49",
+      end: "19:04",
       part: "act2",
       partLabel: "Act II — 65 Years of Legacy",
       title: "2026 Greatest Hits: Institutional Milestones",
@@ -146,6 +203,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT II · 03",
       time: "7:04–7:12 PM",
       duration: "8 mins",
+      start: "19:04",
+      end: "19:12",
       part: "act2",
       partLabel: "Act II — 65 Years of Legacy",
       title: "Ceremonial Anniversary Cake Cutting",
@@ -170,6 +229,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT II · 04",
       time: "7:12–7:17 PM",
       duration: "5 mins",
+      start: "19:12",
+      end: "19:17",
       part: "act2",
       partLabel: "Act II — 65 Years of Legacy",
       title: "Anniversary Toast",
@@ -183,6 +244,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT III · 01",
       time: "7:17–7:20 PM",
       duration: "3 mins",
+      start: "19:17",
+      end: "19:20",
       part: "act3",
       partLabel: "Act III — The Main Stage",
       title: "Prayer Before Meals",
@@ -196,6 +259,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT III · 02",
       time: "7:20–8:00 PM",
       duration: "40 mins",
+      start: "19:20",
+      end: "20:00",
       part: "act3",
       partLabel: "Act III — The Main Stage",
       title: "Live Musical Entertainment",
@@ -209,6 +274,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT III · 03",
       time: "8:00–9:00 PM",
       duration: "60 mins",
+      start: "20:00",
+      end: "21:00",
       part: "act3",
       partLabel: "Act III — The Main Stage",
       title: "Battle of the Rockstars (Best Dress Contest)",
@@ -222,6 +289,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT III · 04",
       time: "9:00–9:15 PM",
       duration: "15 mins",
+      start: "21:00",
+      end: "21:15",
       part: "act3",
       partLabel: "Act III — The Main Stage",
       title: "The Christmas Sessions: A Special Vocal Showcase",
@@ -243,6 +312,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT III · 05",
       time: "9:15–9:25 PM",
       duration: "10 mins",
+      start: "21:15",
+      end: "21:25",
       part: "act3",
       partLabel: "Act III — The Main Stage",
       title: "Awarding of Winners",
@@ -256,6 +327,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT IV · 01",
       time: "9:25–9:30 PM",
       duration: "5 mins",
+      start: "21:25",
+      end: "21:30",
       part: "act4",
       partLabel: "Act IV — The Encore",
       title: "Closing Message",
@@ -269,6 +342,8 @@ window.ADELA_EVENT_DATA = {
       actNumber: "ACT IV · 02",
       time: "9:30 PM onwards",
       duration: "Encore Set",
+      start: "21:30",
+      end: "23:00",
       part: "act4",
       partLabel: "Act IV — The Encore",
       title: "Live Band and Fellowship",
@@ -356,6 +431,11 @@ window.ADELA_EVENT_DATA = {
 
   faqs: [
     {
+      question: "Where is the celebration and when should I arrive?",
+      answer:
+        "Part II is at the VTP Multipurpose Hall & Evacuation Center (Social Hall), Capitol Hills, Telaje, Tandag City, Surigao del Sur. The evening program begins promptly at 6:00 PM, so guests are encouraged to be seated a few minutes early."
+    },
+    {
       question: "What are the exact times for Part I and Part II?",
       answer:
         "Part I (Performance Review with Program Flow & OSM) runs 8:00 AM – 3:00 PM. Part II (65th Anniversary & 2026 Year-End Celebration) starts promptly at 6:00 PM with the Opening Prayer and runs through 9:30 PM onwards for Live Band and Fellowship."
@@ -373,7 +453,7 @@ window.ADELA_EVENT_DATA = {
     {
       question: "What is the attire theme for the evening?",
       answer:
-        "Rock Glam in Obsidian Black, Spotlight Gold, and Brushed Chrome—come ready for the Grand Parade of Rockstars at 6:02 PM and the Battle of the Rockstars (Best Dress Contest) from 8:00–9:00 PM."
+        "Rockstar Attire — come as your favorite rock icon or invent your own look. Classic rock, rock chic, metal/hard rock, glam rock, punk, and alternative rock are all encouraged. The Grand Parade of Rockstars is at 6:02 PM, and the Battle of the Rockstars (Best Dress Contest) runs 8:00–9:00 PM."
     }
   ]
 };

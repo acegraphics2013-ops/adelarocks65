@@ -2,404 +2,639 @@
   "use strict";
 
   const data = window.ADELA_EVENT_DATA;
-  if (!data) return;
+  if (!data || !data.event) return;
 
-  // Helper to safely set text
+  const event = data.event;
+  const TZ = "Asia/Manila";
+  const eventDate = String(event.targetDateISO || "").slice(0, 10);
+
+  const $ = (selector, root = document) => root.querySelector(selector);
+  const $$ = (selector, root = document) => Array.from(root.querySelectorAll(selector));
+
   const setText = (id, value) => {
-    const el = document.getElementById(id);
-    if (el && value !== undefined) el.textContent = value;
+    const node = document.getElementById(id);
+    if (node && value !== undefined && value !== null) node.textContent = value;
   };
 
-  // Hydrate Event Metadata from data.js
-  function hydrateEventMeta() {
-    const ev = data.event;
-    setText("hero-org", ev.organization);
-    setText("hero-tagline", ev.tagline.toUpperCase());
-    setText("hero-subtitle", ev.subtitle);
-    setText("hero-date-meta", `${ev.displayDate} · Part I: ${ev.daytimeReviewTime} · Part II: ${ev.showTime}`);
-    setText("info-date", ev.displayDate);
-    setText("info-time", `Part I Review: ${ev.daytimeReviewTime} · Part II Gala: ${ev.showTime}`);
-    setText("info-venue", ev.venueName);
-    setText("info-address", ev.venueAddress);
-    setText("info-dress", ev.dressCode);
-    setText("info-hosts", ev.hosts);
+  const make = (tag, className, text) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
+  };
 
-    const bannerImg = document.getElementById("hero-banner-img");
-    if (bannerImg && ev.bannerImage) {
-      bannerImg.src = ev.bannerImage;
+  const toMinutes = (hhmm) => {
+    const [hours, minutes] = String(hhmm).split(":").map(Number);
+    return hours * 60 + minutes;
+  };
+
+  const dateLabel = String(event.displayDate || "").replace(" | ", " · ");
+
+  /* ---------- Hydrate event metadata ---------- */
+
+  function hydrateEventMeta() {
+    setText("hero-org", event.organization);
+    setText("hero-tagline", String(event.tagline || "").toUpperCase());
+    setText("hero-subtitle", event.subtitle);
+    setText("hero-date", event.shortDate || dateLabel);
+    setText("hero-venue", event.venueShort || event.venueName);
+    setText("hero-dress", event.dressCode);
+    setText(
+      "hero-date-meta",
+      `${dateLabel} · Part I: ${event.daytimeReviewTime} · Part II: ${event.showTime}`
+    );
+
+    setText("info-date", dateLabel);
+    setText("info-time", `Part I Review: ${event.daytimeReviewTime} · Part II Gala: ${event.showTime}`);
+    setText("info-venue", event.venueName);
+    setText("info-address", event.venueAddress);
+    setText("info-dress", event.dressCode);
+    setText("info-hosts", event.hosts);
+
+    const banner = document.getElementById("hero-banner-img");
+    if (banner && event.bannerImage) banner.src = event.bannerImage;
+
+    const status = document.getElementById("countdown-status-text");
+    if (status) {
+      try {
+        const formatted = new Intl.DateTimeFormat("en-US", {
+          timeZone: TZ,
+          month: "short",
+          day: "numeric",
+          hour: "numeric",
+          minute: "2-digit",
+          hour12: true
+        })
+          .format(new Date(event.targetDateISO))
+          .replace(",", " ·");
+        status.textContent = `${formatted} PHT`;
+      } catch (error) {
+        status.textContent = "Dec 17 · 6:00 PM PHT";
+      }
     }
   }
 
-  // Live Countdown Timer
+  /* ---------- Countdown ---------- */
+
   function startCountdown() {
-    const targetMs = new Date(data.event.targetDateISO).getTime();
-    const pad = (n) => String(Math.max(0, n)).padStart(2, "0");
+    const target = Date.parse(event.targetDateISO);
+    const fallbackEnd = Number.isNaN(target) ? Date.now() : target + 5 * 60 * 60 * 1000;
+    const end = Date.parse(event.encoreEndISO || event.endDateISO || "") || fallbackEnd;
+    const card = $(".countdown-card");
+    const label = document.getElementById("countdown-label");
+    const status = document.getElementById("countdown-status-text");
+    const pad = (value) => String(Math.max(0, value)).padStart(2, "0");
+    const units = {
+      days: document.getElementById("cd-days"),
+      hours: document.getElementById("cd-hours"),
+      minutes: document.getElementById("cd-minutes"),
+      seconds: document.getElementById("cd-seconds")
+    };
+    let last = {};
+
+    const setUnit = (key, value) => {
+      if (last[key] === value || !units[key]) return;
+      units[key].textContent = value;
+      last[key] = value;
+    };
 
     const tick = () => {
-      const diff = targetMs - Date.now();
-      if (Number.isNaN(targetMs) || diff <= 0) {
-        setText("cd-days", "00");
-        setText("cd-hours", "00");
-        setText("cd-minutes", "00");
-        setText("cd-seconds", "00");
+      if (Number.isNaN(target)) return;
+
+      const now = Date.now();
+      const diff = target - now;
+
+      if (diff > 0) {
+        const days = Math.floor(diff / 86400000);
+        const hours = Math.floor((diff / 3600000) % 24);
+        const minutes = Math.floor((diff / 60000) % 60);
+        const seconds = Math.floor((diff / 1000) % 60);
+
+        setUnit("days", pad(days));
+        setUnit("hours", pad(hours));
+        setUnit("minutes", pad(minutes));
+        setUnit("seconds", pad(seconds));
+
+        if (label) label.textContent = "Countdown to showtime";
+        if (status) status.textContent = "Dec 17 · 6:00 PM PHT";
+        if (card) card.classList.remove("is-live");
         return;
       }
 
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
-      const minutes = Math.floor((diff / (1000 * 60)) % 60);
-      const seconds = Math.floor((diff / 1000) % 60);
+      setUnit("days", "00");
+      setUnit("hours", "00");
+      setUnit("minutes", "00");
+      setUnit("seconds", "00");
 
-      setText("cd-days", pad(days));
-      setText("cd-hours", pad(hours));
-      setText("cd-minutes", pad(minutes));
-      setText("cd-seconds", pad(seconds));
+      const isLive = now <= end;
+      if (label) label.textContent = isLive ? "Showtime is here" : "That's a wrap";
+      if (status) status.textContent = isLive ? "Live now · VTP Hall" : "65 years strong";
+      if (card) card.classList.toggle("is-live", isLive);
     };
 
     tick();
     window.setInterval(tick, 1000);
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden) tick();
+    });
   }
 
-  // Render Program Setlist
-  function renderProgram(filterPart = "all") {
+  /* ---------- Program ---------- */
+
+  let activeFilter = "all";
+
+  function getManilaNow() {
+    try {
+      const formatter = new Intl.DateTimeFormat("en-CA", {
+        timeZone: TZ,
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+        hour: "2-digit",
+        minute: "2-digit",
+        hourCycle: "h23"
+      });
+      const parts = {};
+      formatter.formatToParts(new Date()).forEach((part) => {
+        if (part.type !== "literal") parts[part.type] = part.value;
+      });
+      return {
+        date: `${parts.year}-${parts.month}-${parts.day}`,
+        minutes: Number(parts.hour) * 60 + Number(parts.minute)
+      };
+    } catch (error) {
+      const now = new Date();
+      const pad = (value) => String(value).padStart(2, "0");
+      return {
+        date: `${now.getFullYear()}-${pad(now.getMonth() + 1)}-${pad(now.getDate())}`,
+        minutes: now.getHours() * 60 + now.getMinutes()
+      };
+    }
+  }
+
+  function getLiveAct() {
+    if (!eventDate) return null;
+    const now = getManilaNow();
+    if (now.date !== eventDate) return null;
+    return (
+      data.program.find(
+        (act) =>
+          act.start &&
+          act.end &&
+          now.minutes >= toMinutes(act.start) &&
+          now.minutes < toMinutes(act.end)
+      ) || null
+    );
+  }
+
+  function buildActCard(act, isLive) {
+    const card = make("article", "act-card card");
+    if (isLive) {
+      card.classList.add("is-now");
+      card.setAttribute("aria-current", "step");
+    }
+
+    const timeCol = make("div", "act-time-col");
+    timeCol.append(
+      make("span", "act-num", act.actNumber),
+      make("strong", "act-time", act.time),
+      make("span", "act-duration", act.duration)
+    );
+
+    const main = make("div", "act-main");
+    const topline = make("div", "act-topline");
+    topline.append(make("span", "act-part", act.partLabel));
+    if (isLive) topline.append(make("span", "now-badge", "On stage now"));
+    main.append(topline, make("h3", "act-title", act.title), make("p", "act-desc", act.description));
+
+    if (Array.isArray(act.setlist) && act.setlist.length > 0) {
+      const ordered = act.setlistOrdered === true;
+      const list = make(ordered ? "ol" : "ul", "act-setlist" + (ordered ? " is-ordered" : ""));
+      list.setAttribute("aria-label", "Setlist");
+      act.setlist.forEach((entry) => {
+        list.append(make("li", null, entry));
+      });
+      main.append(list);
+    }
+
+    if (act.performers && act.performers.trim()) {
+      const performers = make("p", "act-performers");
+      performers.append(
+        make("span", null, "Featuring"),
+        make("strong", null, act.performers)
+      );
+      main.append(performers);
+    }
+
+    card.append(timeCol, main, make("span", "stage-pill", act.stage));
+    return card;
+  }
+
+  function renderProgram(filter = activeFilter) {
+    activeFilter = filter;
+
     const container = document.getElementById("program-list");
     if (!container) return;
 
     const items =
-      filterPart === "all"
-        ? data.program
-        : data.program.filter((item) => item.part === filterPart);
+      filter === "all"
+        ? data.program.slice()
+        : data.program.filter((act) => act.part === filter);
 
-    container.replaceChildren();
+    const liveAct = getLiveAct();
+    const fragment = document.createDocumentFragment();
+    let currentPart = null;
 
     items.forEach((act) => {
-      const card = document.createElement("article");
-      card.className = "act-card card";
-
-      const timeCol = document.createElement("div");
-      timeCol.className = "act-time-col";
-
-      const actNum = document.createElement("span");
-      actNum.className = "act-num";
-      actNum.textContent = act.actNumber;
-
-      const actTime = document.createElement("strong");
-      actTime.className = "act-time";
-      actTime.textContent = act.time;
-
-      const actDur = document.createElement("span");
-      actDur.className = "act-duration";
-      actDur.textContent = act.duration;
-
-      timeCol.append(actNum, actTime, actDur);
-
-      const mainCol = document.createElement("div");
-      const partSpan = document.createElement("span");
-      partSpan.className = "act-part";
-      partSpan.textContent = act.partLabel;
-
-      const title = document.createElement("h3");
-      title.className = "act-title";
-      title.textContent = act.title;
-
-      const desc = document.createElement("p");
-      desc.className = "act-desc";
-      desc.textContent = act.description;
-
-      mainCol.append(partSpan, title, desc);
-
-      if (Array.isArray(act.setlist) && act.setlist.length > 0) {
-        const listEl = document.createElement(act.setlistOrdered === false ? "ul" : "ol");
-        listEl.className = "act-setlist";
-        act.setlist.forEach((songTitle) => {
-          const li = document.createElement("li");
-          li.textContent = songTitle;
-          listEl.appendChild(li);
-        });
-        mainCol.appendChild(listEl);
+      if (act.part !== currentPart) {
+        currentPart = act.part;
+        const meta = (data.parts && data.parts[act.part]) || {
+          label: act.partLabel,
+          title: "",
+          meta: ""
+        };
+        const group = make("div", "timeline-group");
+        const label = meta.title ? `${meta.label} — ${meta.title}` : meta.label;
+        group.append(make("span", "timeline-group-label", label));
+        if (meta.meta) group.append(make("span", "timeline-group-meta", meta.meta));
+        fragment.append(group);
       }
 
-      if (act.performers && act.performers.trim()) {
-        const perf = document.createElement("div");
-        perf.className = "act-performers";
-        perf.textContent = `Person Responsible: ${act.performers}`;
-        mainCol.appendChild(perf);
-      }
-
-      const stageBadge = document.createElement("span");
-      stageBadge.className = "stage-pill";
-      stageBadge.textContent = act.stage;
-
-      card.append(timeCol, mainCol, stageBadge);
-      container.appendChild(card);
+      fragment.append(buildActCard(act, liveAct ? act.id === liveAct.id : false));
     });
+
+    container.replaceChildren(fragment);
+
+    const status = document.getElementById("program-status");
+    if (status) {
+      const count = items.length;
+      let message =
+        filter === "all"
+          ? `Showing all ${count} program moments.`
+          : `Showing ${count} ${count === 1 ? "moment" : "moments"} in this act.`;
+      if (liveAct && items.some((act) => act.id === liveAct.id)) {
+        message = `On stage now: ${liveAct.title}. ${message}`;
+      }
+      status.textContent = message;
+    }
   }
 
   function setupProgramTabs() {
-    const tabs = document.querySelectorAll(".tab-btn");
-    tabs.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        tabs.forEach((b) => {
-          b.classList.remove("active");
-          b.setAttribute("aria-selected", "false");
+    const buttons = $$(".tab-btn");
+    if (!buttons.length) return;
+
+    const counts = { all: data.program.length };
+    data.program.forEach((act) => {
+      counts[act.part] = (counts[act.part] || 0) + 1;
+    });
+
+    buttons.forEach((button) => {
+      const count = button.querySelector(".chip-count");
+      if (count) count.textContent = String(counts[button.dataset.filter] || 0);
+
+      button.addEventListener("click", () => {
+        buttons.forEach((other) => {
+          const isActive = other === button;
+          other.classList.toggle("active", isActive);
+          other.setAttribute("aria-pressed", isActive ? "true" : "false");
         });
-        btn.classList.add("active");
-        btn.setAttribute("aria-selected", "true");
-        renderProgram(btn.dataset.filter || "all");
+        renderProgram(button.dataset.filter || "all");
       });
     });
+
+    const controls = $(".program-controls");
+    if (controls) {
+      controls.addEventListener("keydown", (keyEvent) => {
+        const keys = ["ArrowRight", "ArrowLeft", "Home", "End"];
+        if (!keys.includes(keyEvent.key)) return;
+        keyEvent.preventDefault();
+
+        const currentIndex = buttons.indexOf(document.activeElement);
+        if (currentIndex === -1 && keyEvent.key !== "Home") return;
+
+        let nextIndex = currentIndex;
+        if (keyEvent.key === "ArrowRight") nextIndex = (currentIndex + 1) % buttons.length;
+        if (keyEvent.key === "ArrowLeft") nextIndex = (currentIndex - 1 + buttons.length) % buttons.length;
+        if (keyEvent.key === "Home") nextIndex = 0;
+        if (keyEvent.key === "End") nextIndex = buttons.length - 1;
+
+        buttons[nextIndex].focus();
+        buttons[nextIndex].click();
+      });
+    }
   }
 
-  // Render Milestones
+  function watchLiveAct() {
+    let lastLiveId = getLiveAct() ? getLiveAct().id : null;
+
+    window.setInterval(() => {
+      const live = getLiveAct();
+      const liveId = live ? live.id : null;
+      if (liveId !== lastLiveId) {
+        lastLiveId = liveId;
+        renderProgram(activeFilter);
+      }
+    }, 30000);
+  }
+
+  /* ---------- Milestones, history, highlights ---------- */
+
   function renderMilestones() {
     const grid = document.getElementById("milestones-grid");
-    if (!grid) return;
-    grid.replaceChildren();
+    if (!grid || !Array.isArray(data.milestones)) return;
+    const fragment = document.createDocumentFragment();
 
-    data.milestones.forEach((m) => {
-      const card = document.createElement("article");
-      card.className = "milestone-card card";
-
-      const era = document.createElement("span");
-      era.className = "milestone-era";
-      era.textContent = m.era;
-
-      const title = document.createElement("h3");
-      title.textContent = m.title;
-
-      const summary = document.createElement("p");
-      summary.textContent = m.summary;
-
-      card.append(era, title, summary);
-      grid.appendChild(card);
+    data.milestones.forEach((milestone, index) => {
+      const card = make("article", "milestone-card card");
+      card.append(
+        make("span", "milestone-era", milestone.era),
+        make("h3", null, milestone.title),
+        make("p", null, milestone.summary),
+        make("span", "milestone-index", String(index + 1).padStart(2, "0"))
+      );
+      fragment.append(card);
     });
+
+    grid.replaceChildren(fragment);
   }
 
-  // Render History Chapters (Old & New ASTMMC Building)
   function renderHistory() {
     const grid = document.getElementById("history-grid");
     if (!grid || !Array.isArray(data.history)) return;
-    grid.replaceChildren();
+    const fragment = document.createDocumentFragment();
 
     data.history.forEach((chapter) => {
-      const card = document.createElement("article");
-      card.className = "history-card card";
+      const card = make("article", "history-card card");
+      const head = make("div", "history-head");
+      head.append(
+        make("span", "history-era", chapter.era),
+        make("h3", "history-title", chapter.title)
+      );
+      card.append(head);
 
-      const head = document.createElement("div");
-      head.className = "history-head";
-
-      const era = document.createElement("span");
-      era.className = "history-era";
-      era.textContent = chapter.era;
-
-      const title = document.createElement("h3");
-      title.className = "history-title";
-      title.textContent = chapter.title;
-
-      head.append(era, title);
-      card.appendChild(head);
-
-      chapter.paragraphs.forEach((text) => {
-        const p = document.createElement("p");
-        p.className = "history-paragraph";
-        p.textContent = text;
-        card.appendChild(p);
+      chapter.paragraphs.forEach((paragraph) => {
+        card.append(make("p", "history-paragraph", paragraph));
       });
 
-      grid.appendChild(card);
+      fragment.append(card);
     });
+
+    grid.replaceChildren(fragment);
   }
 
-  // Render Highlights
   function renderHighlights() {
     const grid = document.getElementById("highlights-grid");
-    if (!grid) return;
-    grid.replaceChildren();
+    if (!grid || !Array.isArray(data.highlights)) return;
+    const fragment = document.createDocumentFragment();
 
-    data.highlights.forEach((h) => {
-      const card = document.createElement("article");
-      card.className = "highlight-card card";
-
-      const badge = document.createElement("span");
-      badge.className = "highlight-badge";
-      badge.textContent = h.badge;
-
-      const title = document.createElement("h3");
-      title.textContent = h.title;
-
-      const desc = document.createElement("p");
-      desc.textContent = h.description;
-
-      card.append(badge, title, desc);
-      grid.appendChild(card);
+    data.highlights.forEach((highlight, index) => {
+      const card = make("article", "highlight-card card");
+      const top = make("div", "highlight-top");
+      top.append(
+        make("span", "highlight-badge", highlight.badge),
+        make("span", "highlight-index", String(index + 1).padStart(2, "0"))
+      );
+      card.append(top, make("h3", null, highlight.title), make("p", null, highlight.description));
+      fragment.append(card);
     });
+
+    grid.replaceChildren(fragment);
   }
 
-  // Render FAQs
+  /* ---------- FAQ ---------- */
+
   function renderFaqs() {
     const list = document.getElementById("faq-list");
-    if (!list) return;
-    list.replaceChildren();
+    if (!list || !Array.isArray(data.faqs)) return;
+    const fragment = document.createDocumentFragment();
 
     data.faqs.forEach((item, index) => {
-      const wrapper = document.createElement("div");
-      wrapper.className = index === 0 ? "faq-item open" : "faq-item";
+      const details = document.createElement("details");
+      details.className = "faq-item";
+      details.name = "adela-rocks-faq";
+      if (index === 0) details.open = true;
 
-      const trigger = document.createElement("button");
-      trigger.type = "button";
-      trigger.className = "faq-trigger";
-      trigger.setAttribute("aria-expanded", index === 0 ? "true" : "false");
+      const summary = document.createElement("summary");
+      summary.className = "faq-trigger";
+      summary.append(make("span", null, item.question));
+      const icon = make("span", "faq-icon", "+");
+      icon.setAttribute("aria-hidden", "true");
+      summary.append(icon);
 
-      const qText = document.createElement("span");
-      qText.textContent = item.question;
+      const panel = make("div", "faq-panel", item.answer);
+      details.append(summary, panel);
 
-      const icon = document.createElement("span");
-      icon.className = "faq-icon";
-      icon.textContent = "+";
-
-      trigger.append(qText, icon);
-
-      const panel = document.createElement("div");
-      panel.className = "faq-panel";
-      panel.textContent = item.answer;
-
-      trigger.addEventListener("click", () => {
-        const isOpen = wrapper.classList.toggle("open");
-        trigger.setAttribute("aria-expanded", isOpen ? "true" : "false");
+      details.addEventListener("toggle", () => {
+        if (!details.open) return;
+        $$(".faq-item", list).forEach((other) => {
+          if (other !== details && other.open) other.open = false;
+        });
       });
 
-      wrapper.append(trigger, panel);
-      list.appendChild(wrapper);
+      fragment.append(details);
     });
+
+    list.replaceChildren(fragment);
   }
 
-  // Calendar (.ics) Download
-  function setupCalendarDownload() {
-    const btn = document.getElementById("add-calendar-btn");
-    if (!btn) return;
+  /* ---------- Calendar ---------- */
 
-    btn.addEventListener("click", () => {
-      const start = new Date(data.event.targetDateISO);
-      const end = new Date(start.getTime() + 5 * 60 * 60 * 1000);
-      const toICS = (d) => d.toISOString().replace(/[-:]/g, "").split(".")[0] + "Z";
+  function icsDate(value) {
+    const date = new Date(value);
+    const pad = (part) => String(part).padStart(2, "0");
+    return (
+      `${date.getUTCFullYear()}${pad(date.getUTCMonth() + 1)}${pad(date.getUTCDate())}` +
+      `T${pad(date.getUTCHours())}${pad(date.getUTCMinutes())}${pad(date.getUTCSeconds())}Z`
+    );
+  }
 
-      const icsContent = [
-        "BEGIN:VCALENDAR",
-        "VERSION:2.0",
-        "PRODID:-//ASTMMC//Adela Rocks 65//EN",
+  const escapeICS = (value) =>
+    String(value)
+      .replace(/\\/g, "\\\\")
+      .replace(/;/g, "\\;")
+      .replace(/,/g, "\\,")
+      .replace(/\r?\n/g, "\\n");
+
+  function buildICS() {
+    const location = `${event.venueName}, ${event.venueAddress}`;
+    const commonDescription =
+      `${event.subtitle}. Dress code: ${event.dressCode}. Program hosts: ${event.hosts}.`;
+
+    const events = [
+      {
+        uid: "adela-rocks-65-part1@astmmc",
+        start: event.partOneStartISO,
+        end: event.partOneEndISO,
+        summary: `${event.title} · Part I: Performance Review`,
+        description: `Part I — Performance review and year-end assessment. ${commonDescription}`
+      },
+      {
+        uid: "adela-rocks-65-gala@astmmc",
+        start: event.targetDateISO,
+        end: event.endDateISO,
+        summary: `${event.title}: ${event.tagline} — 65th Anniversary & 2026 Year-End Celebration`,
+        description: `Part II — The anniversary gala. ${commonDescription}`
+      }
+    ].filter((entry) => entry.start && entry.end);
+
+    const lines = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//ASTMMC//Adela Rocks 65//EN",
+      "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
+      `X-WR-CALNAME:${escapeICS(`${event.title} · ${event.tagline}`)}`
+    ];
+
+    events.forEach((entry) => {
+      lines.push(
         "BEGIN:VEVENT",
-        `UID:adela-rocks-65-2026@astmmc`,
-        `DTSTAMP:${toICS(new Date())}`,
-        `DTSTART:${toICS(start)}`,
-        `DTEND:${toICS(end)}`,
-        `SUMMARY:${data.event.title}: ${data.event.tagline} (${data.event.shortOrg})`,
-        `DESCRIPTION:${data.event.subtitle} — Dress Code: ${data.event.dressCode}`,
-        `LOCATION:${data.event.venueName}, ${data.event.venueAddress}`,
-        "END:VEVENT",
-        "END:VCALENDAR"
-      ].join("\r\n");
-
-      const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = "adela-rocks-65-invitation.ics";
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      URL.revokeObjectURL(url);
-    });
-  }
-
-  // Program Print Handler
-  function setupPrintProgram() {
-    const printProgramBtn = document.getElementById("print-program-btn");
-    if (printProgramBtn) {
-      printProgramBtn.addEventListener("click", () => window.print());
-    }
-  }
-
-  // Mobile Menu
-  function setupMobileNav() {
-    const toggle = document.getElementById("nav-toggle");
-    const menu = document.getElementById("nav-menu");
-    if (!toggle || !menu) return;
-
-    toggle.addEventListener("click", () => {
-      const open = menu.classList.toggle("open");
-      toggle.setAttribute("aria-expanded", open ? "true" : "false");
+        `UID:${entry.uid}`,
+        `DTSTAMP:${icsDate(new Date())}`,
+        `DTSTART:${icsDate(entry.start)}`,
+        `DTEND:${icsDate(entry.end)}`,
+        `SUMMARY:${escapeICS(entry.summary)}`,
+        `DESCRIPTION:${escapeICS(entry.description)}`,
+        `LOCATION:${escapeICS(location)}`,
+        "END:VEVENT"
+      );
     });
 
-    menu.querySelectorAll("a").forEach((link) => {
-      link.addEventListener("click", () => {
-        menu.classList.remove("open");
-        toggle.setAttribute("aria-expanded", "false");
+    lines.push("END:VCALENDAR");
+    return lines.join("\r\n");
+  }
+
+  function downloadCalendar() {
+    const blob = new Blob([buildICS()], { type: "text/calendar;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.href = url;
+    link.download = event.calendarFileName || "adela-rocks-65.ics";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+    window.setTimeout(() => URL.revokeObjectURL(url), 1500);
+  }
+
+  function setupCalendarDownload() {
+    $$("[data-calendar-btn]").forEach((button) => {
+      button.addEventListener("click", () => {
+        downloadCalendar();
+        if (window.AR && typeof window.AR.toast === "function") {
+          window.AR.toast("Calendar saved — see you at the show!");
+        }
       });
     });
   }
 
-  // Ambient Gold Ember Sparkles
-  function initSparkles() {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-    const canvas = document.getElementById("sparkle-canvas");
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
+  /* ---------- Print ---------- */
 
-    let width = (canvas.width = window.innerWidth);
-    let height = (canvas.height = window.innerHeight);
+  function setupPrintProgram() {
+    const button = document.getElementById("print-program-btn");
+    if (button) button.addEventListener("click", () => window.print());
+  }
+
+  /* ---------- Ambient sparkles ---------- */
+
+  function initSparkles() {
+    const canvas = document.getElementById("sparkle-canvas");
+    if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const context = canvas.getContext("2d");
+    if (!context) return;
+
+    let width = 0;
+    let height = 0;
+    let particles = [];
+    let frameId = null;
+    let resizeTimer = null;
+
+    const buildParticles = () => {
+      const isSmall = width < 720;
+      const count = isSmall ? 24 : 44;
+      particles = Array.from({ length: count }, (_, index) => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        radius: Math.random() * 1.9 + 0.5,
+        velocityX: (Math.random() - 0.5) * 0.32,
+        velocityY: -(Math.random() * 0.46 + 0.12),
+        alpha: Math.random() * 0.6 + 0.2,
+        isSilver: index % 4 === 0
+      }));
+    };
+
+    const resize = () => {
+      const ratio = Math.min(window.devicePixelRatio || 1, 2);
+      width = window.innerWidth;
+      height = window.innerHeight;
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      context.setTransform(ratio, 0, 0, ratio, 0, 0);
+      buildParticles();
+    };
+
+    const draw = () => {
+      context.clearRect(0, 0, width, height);
+
+      particles.forEach((particle) => {
+        particle.x += particle.velocityX;
+        particle.y += particle.velocityY;
+
+        if (particle.y < -10) {
+          particle.y = height + 10;
+          particle.x = Math.random() * width;
+        }
+        if (particle.x < -10) particle.x = width + 10;
+        if (particle.x > width + 10) particle.x = -10;
+
+        context.beginPath();
+        context.arc(particle.x, particle.y, particle.radius, 0, Math.PI * 2);
+        context.fillStyle = particle.isSilver
+          ? `rgba(226, 232, 240, ${particle.alpha * 0.7})`
+          : `rgba(242, 193, 78, ${particle.alpha})`;
+        context.fill();
+      });
+
+      frameId = window.requestAnimationFrame(draw);
+    };
+
+    const start = () => {
+      if (frameId === null) draw();
+    };
+
+    const stop = () => {
+      if (frameId !== null) {
+        window.cancelAnimationFrame(frameId);
+        frameId = null;
+      }
+    };
+
+    resize();
+    start();
 
     window.addEventListener("resize", () => {
-      width = canvas.width = window.innerWidth;
-      height = canvas.height = window.innerHeight;
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(resize, 150);
     });
 
-    const particles = Array.from({ length: 54 }, (_, idx) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      r: Math.random() * 2.2 + 0.6,
-      vx: (Math.random() - 0.5) * 0.42,
-      vy: -(Math.random() * 0.58 + 0.18),
-      alpha: Math.random() * 0.65 + 0.2,
-      isSilver: idx % 4 === 0
-    }));
-
-    function draw() {
-      ctx.clearRect(0, 0, width, height);
-      particles.forEach((p) => {
-        p.x += p.vx;
-        p.y += p.vy;
-        if (p.y < -10) {
-          p.y = height + 10;
-          p.x = Math.random() * width;
-        }
-        if (p.x < -10) p.x = width + 10;
-        if (p.x > width + 10) p.x = -10;
-
-        ctx.beginPath();
-        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
-        ctx.fillStyle = p.isSilver
-          ? `rgba(226, 232, 240, ${p.alpha * 0.75})`
-          : `rgba(245, 208, 97, ${p.alpha})`;
-        ctx.fill();
-      });
-      requestAnimationFrame(draw);
-    }
-
-    draw();
+    document.addEventListener("visibilitychange", () => {
+      if (document.hidden) stop();
+      else start();
+    });
   }
 
-  // Boot
+  /* ---------- Boot ---------- */
+
   hydrateEventMeta();
   startCountdown();
-  renderProgram("all");
   setupProgramTabs();
+  renderProgram("all");
   renderMilestones();
   renderHistory();
   renderHighlights();
   renderFaqs();
   setupCalendarDownload();
   setupPrintProgram();
-  setupMobileNav();
   initSparkles();
+  watchLiveAct();
 })();
