@@ -217,12 +217,21 @@
       main.append(list);
     }
 
-    if (act.performers && act.performers.trim()) {
+    const hasPerformers = Array.isArray(act.performers)
+      ? act.performers.length > 0
+      : typeof act.performers === "string" && act.performers.trim().length > 0;
+
+    if (hasPerformers) {
       const performers = make("p", "act-performers");
-      performers.append(
-        make("span", null, "Featuring"),
-        make("strong", null, act.performers)
-      );
+      performers.append(make("span", null, "Featuring"));
+      const performerList = make("span", "act-performer-value");
+      const groups = Array.isArray(act.performers) ? act.performers : [{ name: act.performers }];
+      groups.forEach((person, index) => {
+        if (index > 0) performerList.append(document.createTextNode(" & "));
+        performerList.append(make("strong", null, person.name));
+        if (person.role) performerList.append(make("em", "act-role", `, ${person.role}`));
+      });
+      performers.append(performerList);
       main.append(performers);
     }
 

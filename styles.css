@@ -1376,6 +1376,20 @@ body.nav-open {
   color: var(--gold-300);
 }
 
+.act-performers .act-performer-value {
+  font-size: 0.79rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--silver-300);
+}
+
+.act-role {
+  font-style: normal;
+  font-weight: 400;
+  color: var(--silver-300);
+}
+
 .act-setlist {
   display: flex;
   flex-wrap: wrap;
@@ -2518,6 +2532,7 @@ body.nav-open {
   .act-performers,
   .act-performers span,
   .act-performers strong,
+  .act-role,
   .stage-pill {
     color: #111111 !important;
     -webkit-text-fill-color: #111111 !important;

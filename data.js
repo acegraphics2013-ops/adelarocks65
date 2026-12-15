@@ -103,10 +103,10 @@ window.ADELA_EVENT_DATA = {
       part: "act1",
       partLabel: "Act I — Opening Act",
       title: "Grand Parade of Rockstars",
-      performers: "Participating Units",
+      performers: "ASTMMC Employees",
       stage: "Main Stage",
       description:
-        "Participating ASTMMC units enter in full rockstar style."
+        "ASTMMC employees enter in full rockstar style."
     },
     {
       id: "act1-3",
@@ -148,7 +148,9 @@ window.ADELA_EVENT_DATA = {
       part: "act1",
       partLabel: "Act I — Opening Act",
       title: "Welcome Remarks",
-      performers: "Dr. Joy Rey Pama",
+      performers: [
+        { name: "Dr. Joy Rey S. Pama", role: "Chief of Medical Professionals - II" }
+      ],
       stage: "Main Stage",
       description:
         "Opening welcome to the ASTMMC community and honored guests."
@@ -163,7 +165,9 @@ window.ADELA_EVENT_DATA = {
       part: "act1",
       partLabel: "Act I — Opening Act",
       title: "Anniversary and Year-End Message",
-      performers: "Dr. Janice V. Pagaran-Alcordo",
+      performers: [
+        { name: "Dr. Janice V. Pagaran-Alcordo", role: "Medical Center Chief II" }
+      ],
       stage: "Main Stage",
       description:
         "65th Anniversary & 2026 Year-End message celebrating six and a half decades of service."
@@ -193,7 +197,9 @@ window.ADELA_EVENT_DATA = {
       part: "act2",
       partLabel: "Act II — 65 Years of Legacy",
       title: "2026 Greatest Hits: Institutional Milestones",
-      performers: "Dr. Voltaire S. Egnora & Office of Strategy Management",
+      performers: [
+        { name: "Dr. Voltaire S. Egnora", role: "Medical Specialist IV - OSM Chairman" }
+      ],
       stage: "Main Stage",
       description:
         "Presenting ASTMMC's landmark institutional milestones and achievements for 2026."
@@ -234,7 +240,10 @@ window.ADELA_EVENT_DATA = {
       part: "act2",
       partLabel: "Act II — 65 Years of Legacy",
       title: "Anniversary Toast",
-      performers: "Nelle Karl P. Roz, RN, MPA, MHCA (CAR) & Alma T. Trinidad, MAN, MCDRM, RN, FPCHA",
+      performers: [
+        { name: "Mr. Nelle Karl P. Roz", role: "Chief Health Program Officer" },
+        { name: "Ms. Alma T. Trinidad", role: "Nurse VI - OIC Chief Nurse" }
+      ],
       stage: "Main Stage",
       description:
         "Ceremonial toast celebrating 65 years strong and welcoming the year ahead."
@@ -248,8 +257,10 @@ window.ADELA_EVENT_DATA = {
       end: "19:20",
       part: "act3",
       partLabel: "Act III — The Main Stage",
-      title: "Prayer Before Meals",
-      performers: "Rupert Guadalupe G. Perez, JD, DIPHM, DPCHA, CHA",
+      title: "Prayer for Meals",
+      performers: [
+        { name: "Mr. Rupert Guadalupe G. Perez", role: "Chief Administrative Officer" }
+      ],
       stage: "Main Stage",
       description:
         "Thanksgiving prayer prior to the anniversary banquet and evening showcase."
@@ -332,7 +343,9 @@ window.ADELA_EVENT_DATA = {
       part: "act4",
       partLabel: "Act IV — The Encore",
       title: "Closing Message",
-      performers: "Atty. Melanie Junes L. Grumo",
+      performers: [
+        { name: "Atty. Melanie Junes L. Grumo", role: "Chief Administrative Officer - Finance" }
+      ],
       stage: "Main Stage",
       description:
         "Closing remarks honoring everyone behind ASTMMC's 65th anniversary celebration."
@@ -407,7 +420,7 @@ window.ADELA_EVENT_DATA = {
       badge: "ACT I · 6:02 PM",
       title: "Grand Parade & Opening Number",
       description:
-        "Participating units kick off the evening with the Grand Parade of Rockstars and ASTMMC Dance Troupe c/o Metchelle E. Palma-Acosta and Marlon L. Salcedo."
+        "ASTMMC employees kick off the evening with the Grand Parade of Rockstars and ASTMMC Dance Troupe c/o Metchelle E. Palma-Acosta and Marlon L. Salcedo."
     },
     {
       badge: "ACT II · 7:04 PM",
