@@ -217,18 +217,7 @@ window.ADELA_EVENT_DATA = {
       performers: "Representatives Across Organizational Levels and Generations of Service",
       stage: "Main Stage",
       description:
-        "Uniting representatives across every organizational level and generation of service at ASTMMC:",
-      setlist: [
-        "MCC",
-        "Division Chiefs (Medical, Finance, Allied, Nursing, HOPSS)",
-        "Middle Management",
-        "First-Line Management / Supervisory Level",
-        "Rank-and-File",
-        "Job-Order / Contract of Service",
-        "Newly Hired",
-        "Retired Employee"
-      ],
-      setlistOrdered: false
+        "Uniting representatives across every organizational level and generation of service at ASTMMC."
     },
     {
       id: "act2-4",
