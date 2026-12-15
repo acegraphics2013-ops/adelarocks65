@@ -354,7 +354,7 @@
           console.log("Autoplay blocked:", err);
           musicToggle.textContent = "Click to enable music";
           musicToggle.title = "Enable background music — click once to unmute";
-        };
+        }
       }
 
       // Light retry in case the first play() promise rejection is transient
