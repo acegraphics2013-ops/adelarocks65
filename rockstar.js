@@ -310,14 +310,24 @@
   const musicToggle = document.getElementById("music-toggle");
   const musicFrame = document.getElementById("music-frame");
   let isPlaying = false;
+  let audioContext = null;
 
-  // Create the YouTube iframe when the user first clicks the toggle
-  // (a guaranteed user gesture that satisfies browser autoplay policy)
+  // Load the local MP3 once the page is ready
   if (musicToggle && musicFrame) {
+    // Create the audio element and append to musicFrame (hidden for toggle control)
+    const audio = document.createElement("audio");
+    audio.src = "./assets/Bon Jovi - It's My Life (Lyrics).mp3";
+    audio.preload = "auto";
+    audio.volume = 0.8;
+    audio.style.display = "none";
+    audio.loop = true;
+    musicFrame.appendChild(audio);
+
+    // On first user interaction (click toggle), play the audio
     musicToggle.addEventListener("click", () => {
       if (isPlaying) {
         // Pause the music
-        musicFrame.innerHTML = "";
+        audio.pause();
         isPlaying = false;
         musicToggle.setAttribute("aria-pressed", "false");
         musicToggle.setAttribute("title", "Background music: It's My Life — Bon Jovi");
@@ -326,35 +336,34 @@
         return;
       }
 
-      // Show the YouTube player (first click = user gesture = autoplay allowed)
-      const iframe = document.createElement("iframe");
-      iframe.src =
-        "https://www.youtube.com/embed/vx2u5uUu3DE?autoplay=1&muted=1";
-      iframe.title = "Background music: Bon Jovi - It's My Life (Official Music Video)";
-      iframe.loading = "lazy";
-      iframe.allow =
-        "autoplay; encrypted-media; picture-in-picture; fullscreen; ambient-light-sensing";
-      iframe.width = "200";
-      iframe.height = "113";
-      iframe.style.display = "block";
-      iframe.style.margin = "0 auto";
-      iframe.style.border = "none";
-      musicFrame.innerHTML = "";
-      musicFrame.appendChild(iframe);
+      // Resume/play the audio
+      audio.play().then(() => {
+        isPlaying = true;
+        musicToggle.setAttribute("aria-pressed", "true");
+        musicToggle.setAttribute("title", "Pause background music: It's My Life — Bon Jovi");
+        musicToggle.textContent = "Pause music";
+        musicToggle.classList.add("is-playing");
+      }).catch((err) => {
+        // Autoplay failed (e.g., browser blocked); the user must click again after interaction
+        console.log("Autoplay blocked:", err);
+        // Show a subtle prompt inside the toggle
+        musicToggle.textContent = "Click to enable music";
+        musicToggle.title = "Enable background music — click once to unmute";
+      });
 
-      // After a brief delay, unmute so the user can hear it
+      // The play() promise rejection is expected on first call before user gesture;
+      // the toggle click itself IS the user gesture, so retry lightly:
       setTimeout(() => {
-        iframe.contentWindow?.postMessage(
-          { event: "command", func: "setPlayerPreference", args: ["muted", false] },
-          "*"
-        );
-      }, 100);
-
-      isPlaying = true;
-      musicToggle.setAttribute("aria-pressed", "true");
-      musicToggle.setAttribute("title", "Pause background music: It's My Life — Bon Jovi");
-      musicToggle.textContent = "Pause music";
-      musicToggle.classList.add("is-playing");
+        if (!isPlaying) {
+          audio.play().then(() => {
+            isPlaying = true;
+            musicToggle.setAttribute("aria-pressed", "true");
+            musicToggle.setAttribute("title", "Pause background music: It's My Life — Bon Jovi");
+            musicToggle.textContent = "Pause music";
+            musicToggle.classList.add("is-playing");
+          });
+        }
+      }, 200);
     });
   }
 })();
