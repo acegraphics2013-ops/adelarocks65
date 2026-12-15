@@ -310,20 +310,21 @@
   const musicToggle = document.getElementById("music-toggle");
   const musicFrame = document.getElementById("music-frame");
   let isPlaying = false;
-  let audioContext = null;
 
   // Load the local MP3 once the page is ready
   if (musicToggle && musicFrame) {
-    // Create the audio element and append to musicFrame (hidden for toggle control)
+    // Create the audio element; start muted so browsers allow autoplay
     const audio = document.createElement("audio");
     audio.src = "./assets/Bon Jovi - It's My Life (Lyrics).mp3";
     audio.preload = "auto";
     audio.volume = 0.8;
-    audio.style.display = "none";
+    audio.muted = true;           // start muted → satisfies autoplay policy
     audio.loop = true;
+    // Make it visible so browsers don't block hidden elements; position off-screen
+    audio.style.cssText = "position:fixed;left:-9999px;width:1px;height:1px;overflow:hidden;";
     musicFrame.appendChild(audio);
 
-    // On first user interaction (click toggle), play the audio
+    // On first user gesture (click toggle), unmute and play
     musicToggle.addEventListener("click", () => {
       if (isPlaying) {
         // Pause the music
@@ -336,34 +337,42 @@
         return;
       }
 
-      // Resume/play the audio
-      audio.play().then(() => {
-        isPlaying = true;
-        musicToggle.setAttribute("aria-pressed", "true");
-        musicToggle.setAttribute("title", "Pause background music: It's My Life — Bon Jovi");
-        musicToggle.textContent = "Pause music";
-        musicToggle.classList.add("is-playing");
-      }).catch((err) => {
-        // Autoplay failed (e.g., browser blocked); the user must click again after interaction
-        console.log("Autoplay blocked:", err);
-        // Show a subtle prompt inside the toggle
-        musicToggle.textContent = "Click to enable music";
-        musicToggle.title = "Enable background music — click once to unmute";
-      });
+      // Unmute first (required by browsers after the user gesture)
+      audio.muted = false;
 
-      // The play() promise rejection is expected on first call before user gesture;
-      // the toggle click itself IS the user gesture, so retry lightly:
+      // Play — this is now allowed because the user clicked
+      const playPromise = audio.play();
+      if (playPromise !== undefined) {
+        playPromise.then(() => {
+          isPlaying = true;
+          musicToggle.setAttribute("aria-pressed", "true");
+          musicToggle.setAttribute("title", "Pause background music: It's My Life — Bon Jovi");
+          musicToggle.textContent = "Pause music";
+          musicToggle.classList.add("is-playing");
+        }).catch((err) => {
+          // Fallback: show prompt if even after gesture autoplay is blocked
+          console.log("Autoplay blocked:", err);
+          musicToggle.textContent = "Click to enable music";
+          musicToggle.title = "Enable background music — click once to unmute";
+        };
+      }
+
+      // Light retry in case the first play() promise rejection is transient
       setTimeout(() => {
         if (!isPlaying) {
-          audio.play().then(() => {
-            isPlaying = true;
-            musicToggle.setAttribute("aria-pressed", "true");
-            musicToggle.setAttribute("title", "Pause background music: It's My Life — Bon Jovi");
-            musicToggle.textContent = "Pause music";
-            musicToggle.classList.add("is-playing");
-          });
+          audio.muted = false;
+          const retryPlay = audio.play();
+          if (retryPlay !== undefined) {
+            retryPlay.then(() => {
+              isPlaying = true;
+              musicToggle.setAttribute("aria-pressed", "true");
+              musicToggle.setAttribute("title", "Pause background music: It's My Life — Bon Jovi");
+              musicToggle.textContent = "Pause music";
+              musicToggle.classList.add("is-playing");
+            });
+          }
         }
-      }, 200);
+      }, 150);
     });
   }
 })();
