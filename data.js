@@ -359,7 +359,7 @@ window.ADELA_EVENT_DATA = {
   history: [
     {
       era: "1961 – 1997",
-      title: "Old ASTMMC Building",
+      // title: "Old ASTMMC Building",
       paragraphs: [
         "The Adela Serra Ty Memorial Medical Center started as an emergency hospital on April 6, 1961 with a 25-bed capacity. This was established when Surigao del Sur was divided into two provinces: Surigao del Norte and Surigao del Sur. In 1967, the hospital’s accommodations increased to 50 beds and became Surigao del Sur Provincial Hospital. It moved up to a 75-bed capacity in 1970 with the construction of the left wing of the building, and new items were created and filled up. In 1992, Adela Serra Ty Memorial Hospital had a 100-bed capacity.",
         "The advent and implementation of the Local Government Code of 1992 or RA 7160 caused the devolution of the Surigao del Sur Provincial Hospital to the Provincial government of Surigao del Sur. Similarly, the Rural Health Units were devolved to the municipal governments.",
@@ -368,7 +368,7 @@ window.ADELA_EVENT_DATA = {
     },
     {
       era: "2019 – 2026",
-      title: "New ASTMMC Building",
+      // title: "New ASTMMC Building",
       paragraphs: [
         "On March 29, 2019, President Rodrigo Roa Duterte approved Republic Act No. 11250, increasing the hospital’s authorized bed capacity from 100 to 500 beds. This milestone signified the institution’s transformation into a modern healthcare facility serving the people of Surigao del Sur and neighboring provinces.",
         "Over the years, it has undergone numerous expansions and renovations, embracing advancements in medical technology and healthcare practices. From its modest beginnings, the hospital has transformed into a state-of-the-art facility.",
