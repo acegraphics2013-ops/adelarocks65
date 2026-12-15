@@ -304,4 +304,57 @@
   updateScrollUI();
   window.addEventListener("load", updateScrollUI);
   window.addEventListener("pageshow", updateScrollUI);
+
+  /* ---------- Background music ---------- */
+
+  const musicToggle = document.getElementById("music-toggle");
+  const musicFrame = document.getElementById("music-frame");
+  let isPlaying = false;
+
+  // Create the YouTube iframe when the user first clicks the toggle
+  // (a guaranteed user gesture that satisfies browser autoplay policy)
+  if (musicToggle && musicFrame) {
+    musicToggle.addEventListener("click", () => {
+      if (isPlaying) {
+        // Pause the music
+        musicFrame.innerHTML = "";
+        isPlaying = false;
+        musicToggle.setAttribute("aria-pressed", "false");
+        musicToggle.setAttribute("title", "Background music: It's My Life — Bon Jovi");
+        musicToggle.textContent = "Play music";
+        musicToggle.classList.remove("is-playing");
+        return;
+      }
+
+      // Show the YouTube player (first click = user gesture = autoplay allowed)
+      const iframe = document.createElement("iframe");
+      iframe.src =
+        "https://www.youtube.com/embed/vx2u5uUu3DE?autoplay=1&muted=1";
+      iframe.title = "Background music: Bon Jovi - It's My Life (Official Music Video)";
+      iframe.loading = "lazy";
+      iframe.allow =
+        "autoplay; encrypted-media; picture-in-picture; fullscreen; ambient-light-sensing";
+      iframe.width = "200";
+      iframe.height = "113";
+      iframe.style.display = "block";
+      iframe.style.margin = "0 auto";
+      iframe.style.border = "none";
+      musicFrame.innerHTML = "";
+      musicFrame.appendChild(iframe);
+
+      // After a brief delay, unmute so the user can hear it
+      setTimeout(() => {
+        iframe.contentWindow?.postMessage(
+          { event: "command", func: "setPlayerPreference", args: ["muted", false] },
+          "*"
+        );
+      }, 100);
+
+      isPlaying = true;
+      musicToggle.setAttribute("aria-pressed", "true");
+      musicToggle.setAttribute("title", "Pause background music: It's My Life — Bon Jovi");
+      musicToggle.textContent = "Pause music";
+      musicToggle.classList.add("is-playing");
+    });
+  }
 })();
