@@ -2499,11 +2499,11 @@ body.nav-open {
   }
 
   .program-timeline {
-    gap: 8pt;
+    gap: 4pt;
   }
 
   .timeline-group {
-    margin: 12pt 0 2pt;
+    margin: 8pt 0 2pt;
     break-after: avoid;
   }
 
@@ -2537,7 +2537,7 @@ body.nav-open {
 
   .act-card {
     grid-template-columns: 110pt minmax(0, 1fr) auto;
-    padding: 8pt 10pt;
+    padding: 6pt 10pt;
     break-inside: avoid;
   }
 

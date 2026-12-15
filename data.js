@@ -10,7 +10,7 @@ window.ADELA_EVENT_DATA = {
     shortOrg: "ASTMMC",
     title: "ADELA ROCKS",
     tagline: "65 Years Strong",
-    subtitle: "65th Anniversary Celebration & 2026 Year-End Party",
+    subtitle: "65th Anniversary & 2026 Year-End Celebration",
     // ISO strings in Philippine time (+08:00) power the countdown and calendar.
     targetDateISO: "2026-12-17T18:00:00+08:00",
     endDateISO: "2026-12-17T21:30:00+08:00",
@@ -73,10 +73,10 @@ window.ADELA_EVENT_DATA = {
       part: "part1",
       partLabel: "Part I — Performance Review",
       title: "Performance Review",
-      performers: "Program Flow & OSM",
+      performers: "Program Flow c/o Office of Strategy Management",
       stage: "Daytime Session",
       description:
-        "Institutional performance review and year-end assessment led by Program Flow & Office for Strategy Management (OSM)."
+        "Institutional performance review and year-end assessment led by Program Flow c/o the Office of Strategy Management (OSM)."
     },
     {
       id: "act1-1",
@@ -133,7 +133,7 @@ window.ADELA_EVENT_DATA = {
       part: "act1",
       partLabel: "Act I — Opening Act",
       title: "Grand Opening Performance",
-      performers: "ASTMMC Dance Troupe c/o Mitch and Marlon",
+      performers: "ASTMMC Dance Troupe c/o Metchelle E. Palma-Acosta and Marlon L. Salcedo",
       stage: "Main Stage",
       description:
         "High-energy opening production number by the ASTMMC Dance Troupe."
@@ -193,7 +193,7 @@ window.ADELA_EVENT_DATA = {
       part: "act2",
       partLabel: "Act II — 65 Years of Legacy",
       title: "2026 Greatest Hits: Institutional Milestones",
-      performers: "Dr. Voltaire S. Egnora & OSM",
+      performers: "Dr. Voltaire S. Egnora & Office of Strategy Management",
       stage: "Main Stage",
       description:
         "Presenting ASTMMC's landmark institutional milestones and achievements for 2026."
@@ -234,7 +234,7 @@ window.ADELA_EVENT_DATA = {
       part: "act2",
       partLabel: "Act II — 65 Years of Legacy",
       title: "Anniversary Toast",
-      performers: "Mr. Nell Karl Roz & Ma'am Alma Trinidad",
+      performers: "Nelle Karl P. Roz, RN, MPA, MHCA (CAR) & Alma T. Trinidad, MAN, MCDRM, RN, FPCHA",
       stage: "Main Stage",
       description:
         "Ceremonial toast celebrating 65 years strong and welcoming the year ahead."
@@ -249,7 +249,7 @@ window.ADELA_EVENT_DATA = {
       part: "act3",
       partLabel: "Act III — The Main Stage",
       title: "Prayer Before Meals",
-      performers: "Mr. Rupert Guadalupe Perez",
+      performers: "Rupert Guadalupe G. Perez, JD, DIPHM, DPCHA, CHA",
       stage: "Main Stage",
       description:
         "Thanksgiving prayer prior to the anniversary banquet and evening showcase."
@@ -279,7 +279,7 @@ window.ADELA_EVENT_DATA = {
       part: "act3",
       partLabel: "Act III — The Main Stage",
       title: "Battle of the Rockstars (Best Dress Contest)",
-      performers: "Participating Units · Host: Rolie Espada",
+      performers: "Participating Units · Host: Rolie Francis M. Espada, RN, MAN",
       stage: "Concert Stage",
       description:
         "One full hour of fierce rockstar fashion and stage presence as participating units vie for Best Dress."
@@ -407,7 +407,7 @@ window.ADELA_EVENT_DATA = {
       badge: "ACT I · 6:02 PM",
       title: "Grand Parade & Opening Number",
       description:
-        "Participating units kick off the evening with the Grand Parade of Rockstars and ASTMMC Dance Troupe c/o Mitch and Marlon."
+        "Participating units kick off the evening with the Grand Parade of Rockstars and ASTMMC Dance Troupe c/o Metchelle E. Palma-Acosta and Marlon L. Salcedo."
     },
     {
       badge: "ACT II · 7:04 PM",
@@ -419,7 +419,7 @@ window.ADELA_EVENT_DATA = {
       badge: "ACT III · 8:00 PM",
       title: "Battle of the Rockstars",
       description:
-        "Best Dress Contest hosted by Rolie Espada, with winners crowned at 9:15 PM alongside evening hosts Francis Jade S. Medija & Frederick A. Pradas."
+        "Best Dress Contest hosted by Rolie Francis M. Espada, RN, MAN, with winners crowned at 9:15 PM alongside evening hosts Francis Jade S. Medija & Frederick A. Pradas."
     },
     {
       badge: "ACT III · 9:00 PM",
@@ -438,12 +438,12 @@ window.ADELA_EVENT_DATA = {
     {
       question: "What are the exact times for Part I and Part II?",
       answer:
-        "Part I (Performance Review with Program Flow & OSM) runs 8:00 AM – 3:00 PM. Part II (65th Anniversary & 2026 Year-End Celebration) starts promptly at 6:00 PM with the Opening Prayer and runs through 9:30 PM onwards for Live Band and Fellowship."
+        "Part I (Performance Review with Program Flow c/o Office of Strategy Management) runs 8:00 AM – 3:00 PM. Part II (65th Anniversary & 2026 Year-End Celebration) starts promptly at 6:00 PM with the Opening Prayer and runs through 9:30 PM onwards for Live Band and Fellowship."
     },
     {
       question: "Who are the hosts for the celebration?",
       answer:
-        "The evening program is hosted by Francis Jade S. Medija & Frederick A. Pradas, with Rolie Espada hosting the Battle of the Rockstars (Best Dress Contest) from 8:00–9:00 PM."
+        "The evening program is hosted by Francis Jade S. Medija & Frederick A. Pradas, with Rolie Francis M. Espada, RN, MAN hosting the Battle of the Rockstars (Best Dress Contest) from 8:00–9:00 PM."
     },
     {
       question: "Who participates in the Ceremonial Anniversary Cake Cutting?",
